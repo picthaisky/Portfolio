@@ -29,7 +29,7 @@
 
 <div align="center">
 
-<img src="./assets/skills-chart.svg" alt="Technical Skills - Isometric Bar Chart" width="800"/>
+<img src="./assets/skills-chart.svg" alt="Technical toolkit: backend, frontend, data, and delivery" width="800"/>
 
 </div>
 
@@ -93,6 +93,6 @@
 
 <div align="center">
 
-<sub>© 2026 Supachai Nilcha · Built with 🧊 3D Isometric Style</sub>
+<sub>© 2026 Supachai Nilcha · Software Engineering · Architecture · Delivery</sub>
 
 </div>
