@@ -79,6 +79,34 @@
 
 ---
 
+## 🏗️ แผนภาพโปรเจกต์
+
+### Project portfolio map
+
+![Project portfolio map](./assets/portfolio-map.svg)
+
+### Senic Billing Next architecture
+
+![Senic Billing Next architecture](./assets/billing-architecture.svg)
+
+### Senic POS SaaS architecture
+
+![Senic POS SaaS architecture](./assets/pos-architecture.svg)
+
+### ECM Project Control architecture
+
+![ECM Project Control architecture](./assets/ecm-architecture.svg)
+
+### Nexus-Agent architecture
+
+![Nexus-Agent architecture](./assets/nexus-architecture.svg)
+
+### Delivery pipeline used in Billing and POS
+
+![Delivery pipeline used in Billing and POS](./assets/delivery-pipeline.svg)
+
+---
+
 ## 📂 ผลงานและ GitHub
 
 <div align="center">

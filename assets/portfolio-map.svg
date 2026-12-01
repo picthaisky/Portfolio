@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" role="img" aria-labelledby="t d" font-family="Segoe UI,Helvetica,Arial,sans-serif"><title id="t">Project portfolio map</title><desc id="d">Projects grouped by business SaaS, enterprise control, AI and document automation, on a shared engineering foundation</desc><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#536778"/></marker></defs><rect width="1280" height="680" rx="18" fill="#F5F8F7"/><text x="40" y="54" font-size="30" font-weight="700" fill="#102333">Project portfolio map</text><g transform="translate(0,70)">
+<rect x="40" y="30" width="285" height="370" rx="12" fill="#FFFFFF" stroke="#C9D6D6" stroke-width="1.5"/>
+<text x="60" y="67" font-size="20" font-weight="600" fill="#536778">Business SaaS</text>
+<rect x="345" y="30" width="285" height="370" rx="12" fill="#FFFFFF" stroke="#C9D6D6" stroke-width="1.5"/>
+<text x="365" y="67" font-size="20" font-weight="600" fill="#536778">Enterprise control</text>
+<rect x="650" y="30" width="285" height="370" rx="12" fill="#FFFFFF" stroke="#C9D6D6" stroke-width="1.5"/>
+<text x="670" y="67" font-size="20" font-weight="600" fill="#536778">AI &amp; automation</text>
+<rect x="955" y="30" width="285" height="370" rx="12" fill="#FFFFFF" stroke="#C9D6D6" stroke-width="1.5"/>
+<text x="975" y="67" font-size="20" font-weight="600" fill="#536778">Web &amp; marketplace</text>
+<rect x="60" y="90" width="245" height="130" rx="12" fill="#096D5D" stroke="#096D5D" stroke-width="1.5"/>
+<text x="182.5" y="140" font-size="21" font-weight="650" text-anchor="middle" fill="#FFFFFF">Senic Billing Next</text>
+<text x="182.5" y="166" font-size="17" text-anchor="middle" fill="#FFFFFF">Tax documents, stock,</text>
+<text x="182.5" y="188" font-size="17" text-anchor="middle" fill="#FFFFFF">payments</text>
+<rect x="60" y="245" width="245" height="130" rx="12" fill="#096D5D" stroke="#096D5D" stroke-width="1.5"/>
+<text x="182.5" y="295" font-size="21" font-weight="650" text-anchor="middle" fill="#FFFFFF">Senic POS SaaS</text>
+<text x="182.5" y="321" font-size="17" text-anchor="middle" fill="#FFFFFF">Offline selling, loyalty,</text>
+<text x="182.5" y="343" font-size="17" text-anchor="middle" fill="#FFFFFF">real time</text>
+<rect x="365" y="90" width="245" height="285" rx="12" fill="#096D5D" stroke="#096D5D" stroke-width="1.5"/>
+<text x="487.5" y="218" font-size="21" font-weight="650" text-anchor="middle" fill="#FFFFFF">ECM Project Control</text>
+<text x="487.5" y="244" font-size="17" text-anchor="middle" fill="#FFFFFF">WBS, CPM, EVM, cash flow,</text>
+<text x="487.5" y="266" font-size="17" text-anchor="middle" fill="#FFFFFF">approvals</text>
+<rect x="670" y="90" width="245" height="130" rx="12" fill="#096D5D" stroke="#096D5D" stroke-width="1.5"/>
+<text x="792.5" y="140" font-size="21" font-weight="650" text-anchor="middle" fill="#FFFFFF">Nexus-Agent</text>
+<text x="792.5" y="166" font-size="17" text-anchor="middle" fill="#FFFFFF">Plan, execute, validate,</text>
+<text x="792.5" y="188" font-size="17" text-anchor="middle" fill="#FFFFFF">learn</text>
+<rect x="670" y="245" width="245" height="130" rx="12" fill="#DDF5EB" stroke="#8FD9BE" stroke-width="1.5"/>
+<text x="792.5" y="295" font-size="21" font-weight="650" text-anchor="middle" fill="#102333">Slip Verification</text>
+<text x="792.5" y="321" font-size="17" text-anchor="middle" fill="#102333">OCR and message queue</text>
+<text x="792.5" y="343" font-size="17" text-anchor="middle" fill="#102333">prototype</text>
+<rect x="975" y="90" width="245" height="130" rx="12" fill="#DDF5EB" stroke="#8FD9BE" stroke-width="1.5"/>
+<text x="1097.5" y="151" font-size="21" font-weight="650" text-anchor="middle" fill="#102333">TechCare website</text>
+<text x="1097.5" y="177" font-size="17" text-anchor="middle" fill="#102333">Next.js company website</text>
+<rect x="975" y="245" width="245" height="130" rx="12" fill="#FFFFFF" stroke="#C9D6D6" stroke-width="1.5"/>
+<text x="1097.5" y="295" font-size="21" font-weight="650" text-anchor="middle" fill="#102333">Product concepts</text>
+<text x="1097.5" y="321" font-size="17" text-anchor="middle" fill="#102333">Job Marketplace, English</text>
+<text x="1097.5" y="343" font-size="17" text-anchor="middle" fill="#102333">Coach</text>
+<rect x="40" y="430" width="1200" height="140" rx="12" fill="#101E2C" stroke="#101E2C" stroke-width="1.5"/>
+<text x="640.0" y="496" font-size="21" font-weight="650" text-anchor="middle" fill="#FFFFFF">Shared engineering foundation</text>
+<text x="640.0" y="522" font-size="17" text-anchor="middle" fill="#FFFFFF">Clean Architecture  |  REST APIs  |  Relational data  |  Automated tests  |  Docker  |  GitHub Actions</text>
+</g></svg>
