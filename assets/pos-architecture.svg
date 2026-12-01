@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" role="img" aria-labelledby="t d" font-family="Segoe UI,Helvetica,Arial,sans-serif"><title id="t">Senic POS SaaS</title><desc id="d">A React PWA stores sales in IndexedDB while offline and syncs to the ASP.NET Core API and PostgreSQL</desc><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#536778"/></marker></defs><rect width="1280" height="680" rx="18" fill="#F5F8F7"/><text x="40" y="54" font-size="30" font-weight="700" fill="#102333">Senic POS SaaS</text><g transform="translate(0,70)">
+<rect x="40" y="60" width="330" height="130" rx="12" fill="#096D5D" stroke="#096D5D" stroke-width="1.5"/>
+<text x="205.0" y="121" font-size="21" font-weight="650" text-anchor="middle" fill="#FFFFFF">POS web app (PWA)</text>
+<text x="205.0" y="147" font-size="17" text-anchor="middle" fill="#FFFFFF">React 19, TanStack Query, TH / EN</text>
+<rect x="40" y="300" width="330" height="130" rx="12" fill="#FCE9D2" stroke="#F4B976" stroke-width="1.5"/>
+<text x="205.0" y="361" font-size="21" font-weight="650" text-anchor="middle" fill="#102333">Offline sales queue</text>
+<text x="205.0" y="387" font-size="17" text-anchor="middle" fill="#102333">IndexedDB on the device</text>
+<rect x="500" y="60" width="330" height="130" rx="12" fill="#096D5D" stroke="#096D5D" stroke-width="1.5"/>
+<text x="665.0" y="121" font-size="21" font-weight="650" text-anchor="middle" fill="#FFFFFF">ASP.NET Core API</text>
+<text x="665.0" y="147" font-size="17" text-anchor="middle" fill="#FFFFFF">JWT, refresh cookie, roles</text>
+<rect x="500" y="235" width="330" height="130" rx="12" fill="#FFFFFF" stroke="#C9D6D6" stroke-width="1.5"/>
+<text x="665.0" y="296" font-size="21" font-weight="650" text-anchor="middle" fill="#102333">Order service</text>
+<text x="665.0" y="322" font-size="17" text-anchor="middle" fill="#102333">Duplicate-bill protection</text>
+<rect x="500" y="410" width="330" height="130" rx="12" fill="#DDF5EB" stroke="#8FD9BE" stroke-width="1.5"/>
+<text x="665.0" y="471" font-size="21" font-weight="650" text-anchor="middle" fill="#102333">Tenant filter</text>
+<text x="665.0" y="497" font-size="17" text-anchor="middle" fill="#102333">EF Core filters by tenant ID</text>
+<rect x="950" y="410" width="290" height="130" rx="12" fill="#101E2C" stroke="#101E2C" stroke-width="1.5"/>
+<text x="1095.0" y="460" font-size="21" font-weight="650" text-anchor="middle" fill="#FFFFFF">PostgreSQL</text>
+<text x="1095.0" y="486" font-size="17" text-anchor="middle" fill="#FFFFFF">Sales, stock, loyalty, audit</text>
+<text x="1095.0" y="508" font-size="17" text-anchor="middle" fill="#FFFFFF">log</text>
+<rect x="950" y="60" width="290" height="130" rx="12" fill="#FFFFFF" stroke="#C9D6D6" stroke-width="1.5"/>
+<text x="1095.0" y="121" font-size="21" font-weight="650" text-anchor="middle" fill="#102333">Live updates</text>
+<text x="1095.0" y="147" font-size="17" text-anchor="middle" fill="#102333">SignalR and web push</text>
+<rect x="950" y="235" width="290" height="130" rx="12" fill="#FFFFFF" stroke="#C9D6D6" stroke-width="1.5"/>
+<text x="1095.0" y="296" font-size="21" font-weight="650" text-anchor="middle" fill="#102333">PDF receipts</text>
+<text x="1095.0" y="322" font-size="17" text-anchor="middle" fill="#102333">QuestPDF</text>
+<line x1="370" y1="125" x2="500" y2="125" stroke="#536778" stroke-width="2" marker-end="url(#a)"/>
+<text x="435.0" y="116" font-size="16" fill="#536778" text-anchor="middle">online</text>
+<line x1="205" y1="190" x2="205" y2="300" stroke="#536778" stroke-width="2" marker-end="url(#a)"/>
+<text x="217" y="251.0" font-size="16" fill="#536778" text-anchor="start">offline</text>
+<line x1="370" y1="340" x2="500" y2="340" stroke="#536778" stroke-width="2" marker-end="url(#a)"/>
+<text x="435.0" y="331" font-size="16" fill="#536778" text-anchor="middle">sync</text>
+<line x1="665" y1="190" x2="665" y2="235" stroke="#536778" stroke-width="2" marker-end="url(#a)"/>
+<line x1="665" y1="365" x2="665" y2="410" stroke="#536778" stroke-width="2" marker-end="url(#a)"/>
+<line x1="830" y1="475" x2="950" y2="475" stroke="#536778" stroke-width="2" marker-end="url(#a)"/>
+<line x1="830" y1="125" x2="950" y2="125" stroke="#536778" stroke-width="2" marker-end="url(#a)"/>
+<line x1="830" y1="300" x2="950" y2="300" stroke="#536778" stroke-width="2" marker-end="url(#a)"/>
+</g></svg>
