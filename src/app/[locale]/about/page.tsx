@@ -1,0 +1,66 @@
+import type { Metadata } from "next";
+import { getDictionary } from "@/content/i18n";
+import { education, experience, profile, skillGroups } from "@/content/profile";
+import { assertLocale, t } from "@/lib/locale";
+import { BulletList, Container, StackList } from "@/components/ui";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/about">): Promise<Metadata> {
+  const locale = assertLocale((await params).locale);
+  return { title: getDictionary(locale).about.title };
+}
+
+export default async function AboutPage({ params }: PageProps<"/[locale]/about">) {
+  const locale = assertLocale((await params).locale);
+  const dict = getDictionary(locale);
+
+  return (
+    <Container className="py-12 sm:py-16">
+      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{dict.about.title}</h1>
+      <div className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed">
+        {profile.about.map((para) => (
+          <p key={para.en}>{t(para, locale)}</p>
+        ))}
+      </div>
+
+      <section aria-labelledby="skills-h" className="mt-12">
+        <h2 id="skills-h" className="text-2xl font-semibold">{dict.about.skillsTitle}</h2>
+        <dl className="mt-6 grid gap-4 md:grid-cols-2">
+          {skillGroups.map((g) => (
+            <div key={g.name.en} className="rounded-xl border border-border bg-surface p-5">
+              <dt className="font-semibold">{t(g.name, locale)}</dt>
+              <dd className="mt-3">
+                <StackList items={g.items} label={t(g.name, locale)} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section aria-labelledby="exp-h" className="mt-12">
+        <h2 id="exp-h" className="text-2xl font-semibold">{dict.about.experienceTitle}</h2>
+        <ol className="mt-6 space-y-4">
+          {experience.map((e) => (
+            <li key={e.company.en + e.period} className="rounded-xl border border-border bg-surface p-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="font-semibold">
+                  {t(e.role, locale)} · {t(e.company, locale)}
+                </h3>
+                <span className="font-mono text-sm text-muted">{e.period}</span>
+              </div>
+              <div className="mt-3 text-sm">
+                <BulletList items={e.points.map((p) => t(p, locale))} />
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="edu-h" className="mt-12">
+        <h2 id="edu-h" className="text-2xl font-semibold">{dict.about.educationTitle}</h2>
+        <div className="mt-6">
+          <BulletList items={education.map((e) => t(e, locale))} />
+        </div>
+      </section>
+    </Container>
+  );
+}

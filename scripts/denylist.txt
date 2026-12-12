@@ -1,0 +1,15 @@
+# Case-insensitive terms that must never appear in public content (client/org names, internal systems).
+# Matched on word boundaries. Extend as new confidential names are found.
+kingpac
+king pac
+kingpac-dev
+sem-dev-kingpac
+semdevinc
+sem-dev
+Sigma
+GLAD
+MOSIS
+SML
+KPI50th
+KPI 50th
+picthaisky99
