@@ -70,7 +70,7 @@ const LABELS = {
   preparedBy: { en: "Prepared by", th: "จัดทำโดย" },
   preparedFor: { en: "Prepared for", th: "เสนอต่อ" },
   date: { en: "Date", th: "วันที่" },
-  clientTodo: { en: "[TODO: Client name]", th: "[TODO: ชื่อลูกค้า/บริษัท]" },
+  clientTodo: { en: "The company and all clients", th: "บริษัทและลูกค้าทุกท่าน" },
   execSummary: { en: "Executive Summary", th: "บทสรุปผู้บริหาร" },
   problems: { en: "Challenges We Solve", th: "โจทย์ที่เราช่วยแก้" },
   services: { en: "Services", th: "บริการ" },
@@ -147,7 +147,10 @@ function table(columns: { header: string; width: number }[], rows: string[][]): 
 }
 
 function contactLine(locale: Locale): Paragraph {
-  const parts = contactChannels.map((c) => `${L(c.label, locale)}: ${c.value}`);
+  const parts = contactChannels.map((c) => {
+    const val = typeof c.value === "string" ? c.value : L(c.value, locale);
+    return `${L(c.label, locale)}: ${val}`;
+  });
   return new Paragraph({
     alignment: AlignmentType.LEFT,
     spacing: { after: 160 },
