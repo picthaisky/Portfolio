@@ -34,13 +34,14 @@ export const profile = {
   ],
 };
 
+/** Items are ordered by importance: the one-page Resume shows only the leading ones of each group. */
 export const skillGroups: SkillGroup[] = [
-  { name: L("Architecture", "สถาปัตยกรรม"), items: ["Clean Architecture", "DDD", "CQRS / MediatR", "Modular monolith", "Microservices", "API gateway (YARP)", "Transactional outbox", "Multi-tenancy", "Offline-first PWA", "ADRs"] },
-  { name: L("Backend", "Backend"), items: ["C# / .NET 10", "ASP.NET Core", "EF Core", "SignalR", "MassTransit", "Python / FastAPI", "Go / Fiber", "Java / Spring Boot", "REST / OpenAPI"] },
-  { name: L("Frontend", "Frontend"), items: ["React 19", "Angular 21", "Angular Material", "TypeScript", "TanStack Query", "Zustand", "Tailwind CSS", "PWA / IndexedDB", "React Native"] },
-  { name: L("Data & integration", "ข้อมูลและการเชื่อมต่อ"), items: ["SQL Server", "PostgreSQL", "Oracle", "MySQL", "MongoDB", "Redis", "ClickHouse", "dbt", "RabbitMQ", "Kafka", "SAP RFC / ABAP", "OPC UA", "MinIO / S3"] },
+  { name: L("Architecture", "สถาปัตยกรรม"), items: ["Clean Architecture", "DDD", "CQRS / MediatR", "Microservices", "Modular monolith", "Multi-tenancy", "ADRs", "API gateway (YARP)", "Transactional outbox", "Offline-first PWA"] },
+  { name: L("Backend", "Backend"), items: ["C# / .NET 10", "ASP.NET Core", "EF Core", "Java / Spring Boot", "Python / FastAPI", "Go / Fiber", "SignalR", "REST / OpenAPI", "MassTransit"] },
+  { name: L("Frontend", "Frontend"), items: ["React 19", "Angular 21", "TypeScript", "Angular Material", "Tailwind CSS", "PWA / IndexedDB", "React Native", "TanStack Query", "Zustand"] },
+  { name: L("Data & integration", "ข้อมูลและการเชื่อมต่อ"), items: ["SQL Server", "PostgreSQL", "Oracle", "SAP RFC / ABAP", "RabbitMQ", "Kafka", "Redis", "MySQL", "MongoDB", "ClickHouse", "dbt", "OPC UA", "MinIO / S3"] },
   { name: L("AI", "AI"), items: ["LLM document extraction", "RAG", "LangGraph agents", "OCR", "XGBoost / scikit-learn", "AI-assisted engineering workflows"] },
-  { name: L("DevSecOps & operations", "DevSecOps และการปฏิบัติการ"), items: ["Docker", "Jenkins", "GitHub Actions", "SonarQube", "Trivy / SBOM", "Gitleaks", "Harbor", "Portainer", "Kubernetes", "Nginx / IIS", "Prometheus / Grafana / Loki", "OpenTelemetry", "Proxmox VE", "Linux / Windows Server"] },
+  { name: L("DevSecOps & operations", "DevSecOps และการปฏิบัติการ"), items: ["Docker", "Kubernetes", "Jenkins", "GitHub Actions", "SonarQube", "Trivy / SBOM", "Harbor", "Prometheus / Grafana / Loki", "Gitleaks", "Portainer", "Nginx / IIS", "OpenTelemetry", "Proxmox VE", "Linux / Windows Server"] },
   { name: L("Quality", "คุณภาพ"), items: ["xUnit", "Testcontainers", "Architecture tests", "Contract tests", "Vitest", "Playwright", "k6"] },
 ];
 
