@@ -1,126 +1,61 @@
-<div align="center">
+# Portfolio — Software Engineer & Software Architect
 
-<!-- 🔷 ISOMETRIC HERO HEADER -->
-<img src="./assets/hero-header.svg" alt="Supachai Nilcha - Software Engineer" width="800"/>
+Bilingual (TH / EN) static portfolio site, plus a CV, Resume and Proposal generated from the same typed content.
 
-[![GitHub](https://img.shields.io/badge/GitHub-picthaisky-181717?style=for-the-badge&logo=github)](https://github.com/picthaisky)
-[![Email](https://img.shields.io/badge/Email-picthaisky00@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:picthaisky00@gmail.com)
+- **Site:** Next.js 16 (App Router, `output: "export"`), React 19, Tailwind CSS 4. No backend; deployable to any static host.
+- **Documents:** `docx` → `.docx` (`docs/`) → LibreOffice → PDF (`public/downloads/`, linked from the site).
+- **Single source of truth:** everything public lives in `src/content/`. The pages and the document builder only render it.
 
-</div>
+## Structure
 
----
+```
+src/
+  app/[locale]/           routes: home, projects, projects/[slug], architecture, about, contact
+  components/             small presentational components (+ 3 client components: nav, locale switch, filter)
+  content/                typed bilingual content — edit here
+    profile.ts            name, summary, skills, experience, education, contact (has TODO placeholders)
+    projects.case-studies.ts   tier-1 anonymized case studies
+    projects.catalogue.ts      tier-2 project cards
+    proposal.ts           proposal / capability statement (commercial terms are TODO)
+    approach.ts, domains.ts, stats.ts, i18n.ts
+  lib/                    locale helpers, site URL
+scripts/
+  build-docs.ts / .sh     CV, Resume, Proposal (TH + EN)
+  check-content.mjs       confidentiality + completeness gate
+  denylist.txt            terms that must never be published (client/org names, internal repos)
+docs/
+  portfolio-analysis.md   engineering & development-management summary of all analysed repositories
+  *.docx                  generated documents
+```
 
-## 👤 เกี่ยวกับฉัน
+## Commands
 
-> วิศวกรซอฟต์แวร์และ DevOps ที่มีประสบการณ์มากกว่า **10 ปี**
-> เชี่ยวชาญในการพัฒนาแอปพลิเคชันเว็บแบบ Full Stack และการบริหารจัดการระบบไอทีขนาดใหญ่
-> ปัจจุบันรับผิดชอบการพัฒนาและบำรุงรักษาระบบด้วย **.NET Core + Angular**
-
-| | |
+| Command | What it does |
 |---|---|
-| 📍 **ที่อยู่** | ชลบุรี, ประเทศไทย |
-| 📧 **อีเมล** | picthaisky00@gmail.com |
-| 📱 **โทรศัพท์** | 099-179-5582 |
-| 🔗 **GitHub** | [github.com/picthaisky](https://github.com/picthaisky) |
+| `npm run dev` | Local dev server (`/` redirects to `/th/` or `/en/`) |
+| `npm run verify` | lint + typecheck + static build + content check |
+| `npm run docs` | Regenerate `.docx` and PDFs (needs `soffice` and Noto Sans / Noto Sans Thai fonts) |
+| `npm run check:content` | Fails on any denylisted term in content, docs or `out/`; warns on TODO placeholders |
+| `npm run check:release` | Same, but also fails while TODO placeholders remain — run before publishing |
 
----
+After `npm run docs`, run `npm run build` again so the new PDFs are copied into `out/`.
 
-## 🧊 Technical Skills
+## Configuration
 
-<div align="center">
+| Variable | Purpose | Default |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL for metadata, `sitemap.xml`, `robots.txt` | `https://example.com` |
 
-<img src="./assets/skills-chart.svg" alt="Technical toolkit: backend, frontend, data, and delivery" width="800"/>
+## Before publishing
 
-</div>
+1. Fill every TODO placeholder in `src/content/profile.ts` and `src/content/proposal.ts`.
+2. Confirm roles and team sizes in `src/content/projects.case-studies.ts`.
+3. Check the content against your NDA / employment terms. Case studies are anonymized, but you are responsible for what you publish.
+4. Set `NEXT_PUBLIC_SITE_URL`, then run `npm run docs && npm run verify && npm run check:release`.
+5. Deploy `out/` (Vercel, GitHub Pages, Cloudflare Pages, Nginx…).
 
-### สรุปทักษะ
+## Confidentiality rules
 
-| Category | Technologies |
-|:---:|:---|
-| **🖥️ Backend** | `C# .NET Core` · `ASP.NET Web API` · `Java Spring Boot` · `Python` |
-| **🎨 Frontend** | `Angular` · `Material UI` · `React` · `JavaScript` |
-| **⚙️ DevOps** | `Docker` · `Git` · `Nginx` · `IIS` · `GitHub Actions` |
-| **🏗️ Infrastructure** | `Windows Server` · `Linux Server` · `Proxmox VE` |
-| **🗄️ Database** | `MS SQL Server` · `MySQL` · `MongoDB` · `Oracle` |
-
----
-
-## 💼 ประสบการณ์การทำงาน
-
-<div align="center">
-
-<img src="./assets/experience-timeline.svg" alt="Experience Timeline" width="800"/>
-
-</div>
-
-### รายละเอียด
-
-<details>
-<summary><strong>🔵 Software Development Full Stack — Kings Pack Industrial (ก.ค. 2566 - ปัจจุบัน)</strong></summary>
-
-- พัฒนาและบำรุงรักษาเว็บแอปพลิเคชันด้วย .NET Core และ Angular
-- ออกแบบระบบฐานข้อมูลและ API
-- ให้คำปรึกษาและ Mentor นักพัฒนา
-</details>
-
-<details>
-<summary><strong>🟣 IT System Administrator — Sriracha Cancer Alliance Hospital (2561 - 2565)</strong></summary>
-
-- ออกแบบและบริหารจัดการโครงสร้างพื้นฐานไอทีทั้งหมด
-- นำทีมวางแผน Disaster Recovery และ Virtualization (Proxmox)
-</details>
-
-<details>
-<summary><strong>🔷 IT Supervisor — Rest At 88 Co., Ltd. (2557 - 2561)</strong></summary>
-
-- นำทีมไอทีและวางกลยุทธ์เทคโนโลยี
-- พัฒนาทีมและกระบวนการทำงาน
-</details>
-
----
-
-## 🏗️ แผนภาพโปรเจกต์
-
-### Project portfolio map
-
-![Project portfolio map](./assets/portfolio-map.svg)
-
-### Senic Billing Next architecture
-
-![Senic Billing Next architecture](./assets/billing-architecture.svg)
-
-### Senic POS SaaS architecture
-
-![Senic POS SaaS architecture](./assets/pos-architecture.svg)
-
-### ECM Project Control architecture
-
-![ECM Project Control architecture](./assets/ecm-architecture.svg)
-
-### Nexus-Agent architecture
-
-![Nexus-Agent architecture](./assets/nexus-architecture.svg)
-
-### Delivery pipeline used in Billing and POS
-
-![Delivery pipeline used in Billing and POS](./assets/delivery-pipeline.svg)
-
----
-
-## 📂 ผลงานและ GitHub
-
-<div align="center">
-
-<img src="./assets/github-footer.svg" alt="GitHub Portfolio" width="800"/>
-
-[![GitHub Profile](https://img.shields.io/badge/🔗_View_All_Projects-github.com/picthaisky-2563EB?style=for-the-badge)](https://github.com/picthaisky)
-
-</div>
-
----
-
-<div align="center">
-
-<sub>© 2026 Supachai Nilcha · Software Engineering · Architecture · Delivery</sub>
-
-</div>
+- No client or organisation names, internal repository names, hostnames, people, source code, schemas, business figures or screenshots.
+- Products owned by the author (SENIC) and public repositories may be shown and linked.
+- Add any new sensitive term to `scripts/denylist.txt`; the content check enforces it on every build.

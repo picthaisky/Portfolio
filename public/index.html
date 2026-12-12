@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<link rel="icon" href="/favicon.svg">
+<meta http-equiv="refresh" content="0; url=/en/">
+<script>
+  // Send Thai-language browsers to the Thai site; everyone else falls through to the meta refresh (/en/).
+  (function () {
+    var langs = navigator.languages || [navigator.language || ""];
+    var th = langs.some(function (l) { return /^th\b/i.test(l); });
+    location.replace(th ? "/th/" : "/en/");
+  })();
+</script>
+</head>
+<body>
+<p><a href="/en/">English</a> · <a href="/th/">ภาษาไทย</a></p>
+</body>
+</html>
