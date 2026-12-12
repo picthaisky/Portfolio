@@ -8,7 +8,7 @@ import { L } from "@/lib/locale";
 export const profile = {
   // Thai pages use the romanized name; replace `th` with the Thai spelling if preferred.
   name: L("Supachai Nilcha", "Supachai Nilcha"),
-  shortName: L("Supachai N.", "Supachai N."),
+  shortName: L("Supachai Nilcha", "Supachai Nilcha"),
   headline: L("Software Engineer & Software Architect", "Software Engineer & Software Architect"),
   tagline: L(
     "I turn business workflows into enterprise systems that can be tested, delivered and operated.",
@@ -47,7 +47,7 @@ export const skillGroups: SkillGroup[] = [
 export const experience: Experience[] = [
   {
     company: L("Kings Pack Industrial", "Kings Pack Industrial"),
-    role: L("Full-Stack Software Developer [TODO: confirm current title]", "Full-Stack Software Developer [TODO: ยืนยันตำแหน่งปัจจุบัน]"),
+    role: L("Full-Stack Software Developer", "Full-Stack Software Developer"),
     period: "2023 – Present",
     points: [
       L("Design and deliver enterprise systems on .NET, React and Angular across manufacturing, supply chain, quality, HR and finance (see case studies).", "ออกแบบและส่งมอบระบบองค์กรบน .NET, React และ Angular ด้านการผลิต ซัพพลายเชน คุณภาพ HR และการเงิน (ดูกรณีศึกษา)"),
@@ -57,40 +57,68 @@ export const experience: Experience[] = [
   },
   {
     company: L("SENIC (own business)", "SENIC (ธุรกิจของตัวเอง)"),
-    role: L("Founder & SaaS Architect [TODO: confirm]", "ผู้ก่อตั้งและ SaaS Architect [TODO: ยืนยัน]"),
+    role: L("Founder & SaaS Architect", "ผู้ก่อตั้งและ SaaS Architect"),
     period: "2025 – Present",
     points: [
       L("Build multi-tenant SaaS products — billing/e-Tax, POS and a shared tenants & subscription control plane.", "พัฒนาผลิตภัณฑ์ SaaS แบบ multi-tenant ได้แก่ ระบบออกเอกสาร/e-Tax, POS และ control plane กลางสำหรับ tenant และ subscription"),
     ],
   },
   {
-    company: L("Sriracha Cancer Alliance Hospital", "Sriracha Cancer Alliance Hospital"),
-    role: L("IT System Administrator", "IT System Administrator"),
-    period: "2018 – 2022",
+    company: L("VPRO DEV Co., Ltd.", "บริษัท วีโปร เดฟ จำกัด (VPRO DEV)"),
+    role: L("Software Developer", "Software Developer"),
+    period: "2022 – 2023",
     points: [
-      L("Designed and managed the hospital's IT infrastructure.", "ออกแบบและดูแลโครงสร้างพื้นฐานไอทีของโรงพยาบาล"),
-      L("Led virtualization (Proxmox) and disaster-recovery planning.", "นำการวางระบบ virtualization (Proxmox) และแผน disaster recovery"),
+      L("Designed, developed and tested enterprise web applications and APIs from system analyst specifications using C# / ASP.NET 6, Java / Spring Boot, Python / Django, React and Docker.", "ออกแบบ พัฒนา และทดสอบเว็บแอปพลิเคชันและ API ตามสเปกของ SA และลูกค้า ด้วย C# / ASP.NET 6, Java / Spring Boot, Python / Django, React และ Docker"),
+      L("Worked across SQL Server, MySQL, Oracle and MongoDB databases.", "พัฒนาระบบร่วมกับฐานข้อมูล SQL Server, MySQL, Oracle และ MongoDB"),
     ],
   },
   {
-    company: L("Rest At 88 Co., Ltd.", "Rest At 88 Co., Ltd."),
+    company: L("Sriracha Cancer Alliance Hospital", "โรงพยาบาลมะเร็งศรีราชา (Sriracha Cancer Alliance Hospital)"),
+    role: L("IT System Administrator", "IT System Administrator"),
+    period: "2019 – 2022",
+    points: [
+      L("Designed and managed the hospital's IT infrastructure, LAN/WAN, databases and security compliance.", "ออกแบบและดูแลโครงสร้างพื้นฐานไอทีของโรงพยาบาล ระบบเครือข่าย LAN/WAN ฐานข้อมูล และความปลอดภัย"),
+      L("Led virtualization (Proxmox) and disaster-recovery / business-continuity planning.", "นำการวางระบบ virtualization (Proxmox) และแผน disaster recovery / ความต่อเนื่องทางธุรกิจ"),
+    ],
+  },
+  {
+    company: L("Rest At 88 Co., Ltd.", "บริษัท เรสท์ แอท 88 จำกัด"),
     role: L("IT Supervisor", "IT Supervisor"),
-    period: "2014 – 2018",
-    points: [L("Led the IT team, technology planning and IT processes.", "นำทีมไอที วางแผนเทคโนโลยี และกระบวนการงานไอที")],
+    period: "2014 – 2019",
+    points: [
+      L("Led the IT team, technology planning, operating/capital budgets and SLA-driven support operations.", "นำทีมไอที วางแผนเทคโนโลยี บริหารงบประมาณไอที และดูแลงานซัพพอร์ตตาม SLA"),
+    ],
+  },
+  {
+    company: L("Giant Blue System & Mainboard Service", "หจก.ไจแอนท์ บลู ซิสเต็ม / เมนบอร์ด เซอร์วิส"),
+    role: L("MIS Technician", "MIS Technician / ช่างเทคนิคคอมพิวเตอร์และเครือข่าย"),
+    period: "2009 – 2014",
+    points: [
+      L("Maintained multi-branch office computer systems, hardware/mainboard repair and LAN/Wireless LAN networks.", "ดูแลระบบคอมพิวเตอร์และเครือข่าย LAN/Wireless LAN ทั้งในสำนักงานและหน้างานลูกค้า"),
+    ],
   },
 ];
 
 export const education: Localized[] = [
-  L("[TODO: Degree, institution, year]", "[TODO: วุฒิการศึกษา สถาบัน ปีที่จบ]"),
-  L("[TODO: Certifications, if any]", "[TODO: ใบรับรอง (ถ้ามี)]"),
+  L("B.Sc. in Computer Science, Sukhothai Thammathirat Open University, 2022", "ปริญญาตรี วิทยาการคอมพิวเตอร์ มหาวิทยาลัยสุโขทัยธรรมาธิราช 2565"),
+  L("Higher Vocational Certificate in Computer Techniques, Prachin Buri Technical College, 2009", "ปวส. เทคนิคคอมพิวเตอร์ วิทยาลัยเทคนิคปราจีนบุรี 2552"),
+  L("Certifications: CompTIA Security+ (2017), CompTIA A+ & Network+ via Cybrary (2017), Responsive Web & HTML/CSS via Thai MOOC (2019)", "ประกาศนียบัตร: CompTIA Security+ (2560), CompTIA A+ และ Network+ โดย Cybrary (2560), การพัฒนาเว็บและ HTML/CSS โดย Thai MOOC (2562)"),
 ];
 
-export const contactChannels: { id: string; label: Localized; value: string; href?: string }[] = [
-  { id: "email", label: L("Email", "อีเมล"), value: "[TODO: email]" },
-  { id: "phone", label: L("Phone", "โทรศัพท์"), value: "[TODO: phone]" },
-  { id: "linkedin", label: L("LinkedIn", "LinkedIn"), value: "[TODO: LinkedIn URL]" },
+export const contactChannels: { id: string; label: Localized; value: string | Localized; href?: string }[] = [
+  { id: "email", label: L("Email", "อีเมล"), value: "picthaisky00@gmail.com", href: "mailto:picthaisky00@gmail.com" },
+  { id: "phone", label: L("Phone", "โทรศัพท์"), value: "099-179-5582", href: "tel:+66991795582" },
+  { id: "line", label: L("LINE ID", "LINE ID"), value: "picthaisky" },
+  { id: "linkedin", label: L("LinkedIn", "LinkedIn"), value: "linkedin.com/in/supachai-nilcha-142902138", href: "https://www.linkedin.com/in/supachai-nilcha-142902138" },
   { id: "github", label: L("GitHub", "GitHub"), value: "github.com/picthaisky", href: "https://github.com/picthaisky" },
-  { id: "location", label: L("Location", "ที่ตั้ง"), value: "Thailand · remote / on-site" },
+  {
+    id: "location",
+    label: L("Address", "ที่อยู่"),
+    value: L(
+      "392/39 Moo 10, Bang Phra, Si Racha, Chonburi 20110, Thailand · remote / Chonburi on-site",
+      "392/39 หมู่ 10 ต.บางพระ อ.ศรีราชา จ.ชลบุรี 20110 · ทำงานระยะไกล / ชลบุรี",
+    ),
+  },
 ];
 
 export const documentFiles: Record<"cv" | "resume" | "proposal", Record<Locale, string>> = {

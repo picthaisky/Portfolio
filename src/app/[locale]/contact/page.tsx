@@ -26,13 +26,16 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
             <div key={c.id} className="rounded-xl border border-border bg-surface p-5">
               <dt className="text-sm text-muted">{t(c.label, locale)}</dt>
               <dd className="mt-1 font-medium break-all">
-                {c.href ? (
-                  <a href={c.href} rel="noopener" className="text-accent hover:underline">
-                    {c.value}
-                  </a>
-                ) : (
-                  c.value
-                )}
+                {(() => {
+                  const val = typeof c.value === "string" ? c.value : t(c.value, locale);
+                  return c.href ? (
+                    <a href={c.href} rel="noopener" className="text-accent hover:underline">
+                      {val}
+                    </a>
+                  ) : (
+                    val
+                  );
+                })()}
               </dd>
             </div>
           ))}

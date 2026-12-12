@@ -55,19 +55,19 @@ export const proposal = {
       name: L("Architecture assessment", "ประเมินสถาปัตยกรรม"),
       bestFor: L("Deciding how to modernize or scale", "ตัดสินใจแนวทางปรับปรุงหรือขยายระบบ"),
       includes: L("Workshops, assessment report, target architecture, roadmap", "Workshop รายงานประเมิน สถาปัตยกรรมเป้าหมาย และ roadmap"),
-      commercial: L("[TODO: fixed fee / duration]", "[TODO: ค่าบริการเหมา / ระยะเวลา]"),
+      commercial: L("Subject to terms and conditions: fixed fee / duration", "เป็นไปตามเงื่อนไขและข้อตกลง: ค่าบริการเหมา / ระยะเวลา"),
     },
     {
       name: L("Fixed-scope project", "โครงการขอบเขตชัดเจน"),
       bestFor: L("Well-defined systems or modules", "ระบบหรือโมดูลที่กำหนดขอบเขตได้ชัด"),
       includes: L("Blueprint, build, UAT, go-live, warranty period", "พิมพ์เขียว พัฒนา UAT ขึ้นระบบจริง และระยะรับประกัน"),
-      commercial: L("[TODO: milestone-based pricing]", "[TODO: ราคาตาม milestone]"),
+      commercial: L("Subject to terms and conditions: milestone-based pricing", "เป็นไปตามเงื่อนไขและข้อตกลง: ราคาตาม milestone"),
     },
     {
       name: L("Dedicated architect / tech lead", "Architect / Tech lead ประจำทีม"),
       bestFor: L("Evolving products and in-house teams", "ผลิตภัณฑ์ที่พัฒนาต่อเนื่องและทีมภายใน"),
       includes: L("Architecture ownership, reviews, mentoring, delivery management", "ดูแลสถาปัตยกรรม review โค้ด พัฒนาทีม และบริหารการส่งมอบ"),
-      commercial: L("[TODO: monthly / day rate]", "[TODO: รายเดือน / รายวัน]"),
+      commercial: L("Subject to terms and conditions: monthly / day rate", "เป็นไปตามเงื่อนไขและข้อตกลง: รายเดือน / รายวัน"),
     },
   ],
   governance: [
