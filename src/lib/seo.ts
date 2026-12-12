@@ -54,7 +54,9 @@ export function serializeJsonLd(data: JsonLd): string {
 
 export function personJsonLd(locale: Locale): JsonLd {
   const email = contactChannels.find((c) => c.id === "email");
-  const sameAs = contactChannels.filter((c) => c.id === "github" || c.id === "linkedin").flatMap((c) => (c.href ? [c.href] : []));
+  const sameAs = contactChannels
+    .filter((c) => c.showOnWebsite && (c.id === "github" || c.id === "linkedin"))
+    .flatMap((c) => (c.href ? [c.href] : []));
   return {
     "@type": "Person",
     "@id": `${absoluteUrl("/")}#person`,

@@ -69,7 +69,10 @@ describe("public content", () => {
 
   it("exposes only intended contact channels on the website", () => {
     for (const c of contactChannels) if (c.href) expect(c.href).toMatch(/^(https:|mailto:|tel:\+)/);
-    expect(contactChannels.find((c) => c.id === "phone")?.showOnWebsite).toBe(false);
+    const onWebsite = (id: string) => contactChannels.find((c) => c.id === id)?.showOnWebsite;
+    expect(onWebsite("phone")).toBe(false);
+    expect(onWebsite("address")).toBe(false);
+    for (const c of contactChannels) expect(c.showOnWebsite || c.showInDocuments, c.id).toBe(true);
   });
 });
 

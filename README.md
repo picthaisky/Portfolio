@@ -23,7 +23,9 @@ src/
     approach.ts, domains.ts, stats.ts, i18n.ts
   lib/                    locale + date formatting, site URL / base path, SEO metadata + JSON-LD
 scripts/
-  build-docs.ts / .sh     CV, Resume, Proposal (TH + EN)
+  document-content.ts     what goes into the CV / Resume / Proposal (labels, selection), shared by both generators
+  build-docs.ts / .sh     CV, Resume, Proposal (TH + EN) as .docx → PDF via LibreOffice
+  build-pdfs.ts           same documents as PDF via a headless browser
   build-og.ts             Open Graph images (public/og/)
   serve-static.mjs        serves out/ like a static host (used by e2e)
   check-content.mjs       confidentiality + completeness gate
@@ -49,6 +51,7 @@ docs/
 | `npm run test:e2e` | E2E + WCAG 2.2 AA audit against `out/` (run `npm run build` first; `npx playwright install chromium` once) |
 | `npm run serve` | Serve `out/` locally at http://localhost:4173 |
 | `npm run docs` | Regenerate `.docx` and PDFs (needs `soffice` and Noto Sans / Noto Sans Thai fonts) |
+| `npm run docs:pdf` | PDFs only, printed by a headless browser — no LibreOffice needed (uses Microsoft Edge on Windows) |
 | `npm run og` | Regenerate Open Graph images (after changing the headline or stats) |
 | `npm run check:content` | Fails on any denylisted term in content, docs or `out/`; warns on TODO placeholders |
 | `npm run check:release` | Same, but also fails while TODO placeholders remain — run before publishing |
@@ -69,7 +72,13 @@ Requires Node.js 22.12+ (see `.nvmrc`).
 **GitHub Pages:** enable *Settings → Pages → Source: GitHub Actions*. Every push to `main` runs `pages.yml`, which
 builds with the correct base path and origin, runs the release gate and deploys `out/`.
 
-**Other static hosts** (Vercel, Cloudflare Pages, Nginx…): set the variables above, run `npm run build` and publish `out/`.
+**Cloudflare Workers:** `wrangler.jsonc` deploys `out/` as static assets and runs `npm run build` first, so the
+Workers Builds deploy command can stay `npx wrangler deploy`. Set `NEXT_PUBLIC_SITE_URL` in the build variables.
+
+**Other static hosts** (Vercel, Nginx…): set the variables above, run `npm run build` and publish `out/`.
+
+Serve the site from one canonical URL: if both GitHub Pages and Cloudflare are live, point `NEXT_PUBLIC_SITE_URL` on
+both builds at the one you want indexed.
 
 ## Before publishing
 

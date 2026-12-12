@@ -8,6 +8,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "docs": "./scripts/build-docs.sh",
+    "docs:pdf": "tsx scripts/build-pdfs.ts",
     "og": "tsx scripts/build-og.ts",
     "check:content": "node scripts/check-content.mjs",
     "check:release": "node scripts/check-content.mjs --release",

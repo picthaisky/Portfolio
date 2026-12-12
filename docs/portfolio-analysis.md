@@ -174,9 +174,9 @@ engineering, management, evidence) แล้วจัด tier:
 
 | รายการ | ที่อยู่ | หมายเหตุ |
 |---|---|---|
-| LinkedIn, การศึกษา, ใบรับรอง | `src/content/profile.ts` | ยังไม่มีข้อมูล — ส่วนนี้ถูกซ่อนในเว็บและเอกสารจนกว่าจะเพิ่ม |
-| เบอร์โทรศัพท์ | `src/content/profile.ts` | แสดงเฉพาะใน CV / Resume / Proposal ไม่แสดงใน HTML ของเว็บ (`showOnWebsite: false`) |
-| ตำแหน่งและช่วงเวลาทำงาน | `src/content/profile.ts` | ตำแหน่งที่ Kings Pack ปรับเป็น "Full-Stack Software Developer" ตาม README เดิม; SENIC เริ่ม ต.ค. 2568 ตามโปรเจกต์ SENIC ที่เก่าที่สุดใน git (อาจเริ่มธุรกิจก่อนหน้านั้น) |
+| ประสบการณ์ การศึกษา ใบรับรอง LinkedIn LINE | `src/content/profile.ts` | เจ้าของเพิ่มเองแล้ว (commit `fddeb31`) |
+| เบอร์โทรศัพท์ และที่อยู่เต็ม | `src/content/profile.ts` | แสดงเฉพาะใน CV / Resume / Proposal; เว็บแสดงระดับเมือง (`showOnWebsite`) — แต่ PDF ดาวน์โหลดได้สาธารณะ |
+| `public/downloads/resume-from-jobthai.pdf` | public | มีวันเกิด อายุ สถานภาพ เงินเดือน ศาสนา ส่วนสูง/น้ำหนัก — ดาวน์โหลดได้สาธารณะ ควรลบออกจาก repo |
 | บทบาท / ขนาดทีม / สัดส่วน commit | `src/content/projects.case-studies.ts` | สัดส่วน commit วัดจาก `git log`; "architect & tech lead" เป็นการตีความจากหลักฐาน |
 | ราคา | `src/content/proposal.ts` | ระบุเฉพาะหลักการคิดราคา (fixed fee / milestone / retainer–day rate) ไม่ระบุจำนวนเงิน |
 | การระบุชื่อนายจ้าง + บริบท "ผู้ผลิตบรรจุภัณฑ์พลาสติก" | Experience + case studies | สองข้อมูลนี้รวมกันทำให้ระบุตัวลูกค้าได้ — ตรวจกับ NDA / สัญญาจ้าง |

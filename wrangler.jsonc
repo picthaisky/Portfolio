@@ -1,0 +1,16 @@
+// Cloudflare Workers (static assets only): serves the Next.js static export in out/.
+// Without this file `wrangler deploy` tries to auto-configure a server-rendered Next.js app, which does not apply to
+// `output: "export"`. Set NEXT_PUBLIC_SITE_URL in the Cloudflare build variables to the site's public URL.
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-12-01",
+  "build": {
+    // Runs before every deploy, so the dashboard build command can stay empty.
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

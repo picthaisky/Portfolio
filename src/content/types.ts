@@ -99,13 +99,15 @@ export interface CaseStudyDetails {
   diagram: ArchitectureDiagram;
 }
 
-export type ContactChannelId = "email" | "phone" | "linkedin" | "github" | "location";
+export type ContactChannelId = "email" | "phone" | "line" | "linkedin" | "github" | "location" | "address";
 
 export interface ContactChannel {
   id: ContactChannelId;
   label: Localized;
   value: Localized;
   href?: string;
-  /** False keeps the channel in the downloadable documents only (e.g. a phone number). */
+  /** Shown in the website HTML. False keeps a channel out of easy scraping (e.g. a phone number). */
   showOnWebsite: boolean;
+  /** Shown in the CV, Resume and Proposal. */
+  showInDocuments: boolean;
 }

@@ -2,27 +2,26 @@ import type { ContactChannel, Experience, Locale, Localized, SkillGroup } from "
 import { L } from "@/lib/locale";
 
 /**
- * Personal data comes from the owner's own public GitHub profile and previous portfolio (picthaisky/Portfolio).
- * Nothing here is invented: optional facts that are not published anywhere (LinkedIn, education) are left out
- * and their sections are hidden until they are added.
+ * Personal data comes from the owner: their public GitHub profile, previous portfolio (picthaisky/Portfolio) and
+ * their own edits to this file (experience, education, contact details). Nothing here is invented.
  */
 export const profile = {
   // Thai pages use the romanized name; replace `th` with the Thai spelling if preferred.
   name: L("Supachai Nilcha", "Supachai Nilcha"),
-  shortName: L("Supachai N.", "Supachai N."),
+  shortName: L("Supachai Nilcha", "Supachai Nilcha"),
   headline: L("Software Engineer & Software Architect", "Software Engineer & Software Architect"),
   tagline: L(
     "I turn business workflows into enterprise systems that can be tested, delivered and operated.",
     "ผมเปลี่ยนกระบวนการทำงานทางธุรกิจให้เป็นระบบองค์กรที่ทดสอบได้ ส่งมอบได้ และดูแลได้จริง",
   ),
   summary: L(
-    "Software engineer and architect with 12+ years in IT — from infrastructure and operations to designing and leading delivery of manufacturing, supply-chain, quality, HR and AI systems on .NET, React/Angular and a self-hosted DevSecOps platform.",
-    "Software engineer และ architect ประสบการณ์ไอทีกว่า 12 ปี จากงานโครงสร้างพื้นฐานและปฏิบัติการ สู่การออกแบบและนำทีมส่งมอบระบบการผลิต ซัพพลายเชน คุณภาพ HR และ AI บน .NET, React/Angular และแพลตฟอร์ม DevSecOps แบบ self-hosted",
+    "Software engineer and architect with 17+ years in IT — from infrastructure and operations to designing and leading delivery of manufacturing, supply-chain, quality, HR and AI systems on .NET, React/Angular and a self-hosted DevSecOps platform.",
+    "Software engineer และ architect ประสบการณ์ไอทีกว่า 17 ปี จากงานโครงสร้างพื้นฐานและปฏิบัติการ สู่การออกแบบและนำทีมส่งมอบระบบการผลิต ซัพพลายเชน คุณภาพ HR และ AI บน .NET, React/Angular และแพลตฟอร์ม DevSecOps แบบ self-hosted",
   ),
   about: [
     L(
-      "I have worked in IT since 2014: first leading an IT team, then running hospital infrastructure, virtualization and disaster recovery, and since 2023 designing and building enterprise software. That operations background shapes how I architect — deployment, security, backup and day-two operations are designed in from the start.",
-      "ผมทำงานด้านไอทีตั้งแต่ปี 2014 เริ่มจากหัวหน้าทีมไอที ต่อด้วยดูแลโครงสร้างพื้นฐาน virtualization และ disaster recovery ของโรงพยาบาล และตั้งแต่ปี 2023 ออกแบบและพัฒนาซอฟต์แวร์องค์กร ประสบการณ์ด้านปฏิบัติการทำให้ผมออกแบบโดยคิดเรื่อง deployment ความปลอดภัย backup และการดูแลระบบหลังขึ้นใช้งานตั้งแต่ต้น",
+      "I have worked in IT since 2009: first in computer and network support, then leading an IT team, then running hospital infrastructure, virtualization and disaster recovery, and since 2022 designing and building enterprise software. That operations background shapes how I architect — deployment, security, backup and day-two operations are designed in from the start.",
+      "ผมทำงานด้านไอทีตั้งแต่ปี 2552 เริ่มจากดูแลระบบคอมพิวเตอร์และเครือข่าย ต่อด้วยหัวหน้าทีมไอที ดูแลโครงสร้างพื้นฐาน virtualization และ disaster recovery ของโรงพยาบาล และตั้งแต่ปี 2565 ออกแบบและพัฒนาซอฟต์แวร์องค์กร ประสบการณ์ด้านปฏิบัติการทำให้ผมออกแบบโดยคิดเรื่อง deployment ความปลอดภัย backup และการดูแลระบบหลังขึ้นใช้งานตั้งแต่ต้น",
     ),
     L(
       "Today I design Clean Architecture / CQRS systems on .NET 10 with React 19 and Angular, integrate them with SAP, MES and payment providers, and run them through a standard Jenkins → SonarQube → Trivy → Harbor → Portainer pipeline that teams across the organization reuse.",
@@ -58,36 +57,62 @@ export const experience: Experience[] = [
   },
   {
     company: L("SENIC (own business)", "SENIC (ธุรกิจของตัวเอง)"),
-    role: L("Founder & Software Architect", "ผู้ก่อตั้งและ Software Architect"),
-    period: { from: "2025-10", to: "present" },
+    role: L("Founder & SaaS Architect", "ผู้ก่อตั้งและ SaaS Architect"),
+    period: { from: "2025", to: "present" },
     points: [
       L("Build multi-tenant SaaS products — billing/e-Tax, POS and a shared tenants & subscription control plane.", "พัฒนาผลิตภัณฑ์ SaaS แบบ multi-tenant ได้แก่ ระบบออกเอกสาร/e-Tax, POS และ control plane กลางสำหรับ tenant และ subscription"),
     ],
   },
   {
-    company: L("Sriracha Cancer Alliance Hospital", "Sriracha Cancer Alliance Hospital"),
-    role: L("IT System Administrator", "IT System Administrator"),
-    period: { from: "2018", to: "2022" },
+    company: L("VPRO DEV Co., Ltd.", "บริษัท วีโปร เดฟ จำกัด (VPRO DEV)"),
+    role: L("Software Developer", "Software Developer"),
+    period: { from: "2022", to: "2023" },
     points: [
-      L("Designed and managed the hospital's IT infrastructure.", "ออกแบบและดูแลโครงสร้างพื้นฐานไอทีของโรงพยาบาล"),
-      L("Led virtualization (Proxmox) and disaster-recovery planning.", "นำการวางระบบ virtualization (Proxmox) และแผน disaster recovery"),
+      L("Designed, developed and tested enterprise web applications and APIs from system analyst specifications using C# / ASP.NET 6, Java / Spring Boot, Python / Django, React and Docker.", "ออกแบบ พัฒนา และทดสอบเว็บแอปพลิเคชันและ API ตามสเปกของ SA และลูกค้า ด้วย C# / ASP.NET 6, Java / Spring Boot, Python / Django, React และ Docker"),
+      L("Worked across SQL Server, MySQL, Oracle and MongoDB databases.", "พัฒนาระบบร่วมกับฐานข้อมูล SQL Server, MySQL, Oracle และ MongoDB"),
     ],
   },
   {
-    company: L("Rest At 88 Co., Ltd.", "Rest At 88 Co., Ltd."),
+    company: L("Sriracha Cancer Alliance Hospital", "โรงพยาบาลมะเร็งศรีราชา (Sriracha Cancer Alliance Hospital)"),
+    role: L("IT System Administrator", "IT System Administrator"),
+    period: { from: "2019", to: "2022" },
+    points: [
+      L("Designed and managed the hospital's IT infrastructure, LAN/WAN, databases and security compliance.", "ออกแบบและดูแลโครงสร้างพื้นฐานไอทีของโรงพยาบาล ระบบเครือข่าย LAN/WAN ฐานข้อมูล และความปลอดภัย"),
+      L("Led virtualization (Proxmox) and disaster-recovery / business-continuity planning.", "นำการวางระบบ virtualization (Proxmox) และแผน disaster recovery / ความต่อเนื่องทางธุรกิจ"),
+    ],
+  },
+  {
+    company: L("Rest At 88 Co., Ltd.", "บริษัท เรสท์ แอท 88 จำกัด"),
     role: L("IT Supervisor", "IT Supervisor"),
-    period: { from: "2014", to: "2018" },
-    points: [L("Led the IT team, technology planning and IT processes.", "นำทีมไอที วางแผนเทคโนโลยี และกระบวนการงานไอที")],
+    period: { from: "2014", to: "2019" },
+    points: [
+      L("Led the IT team, technology planning, operating/capital budgets and SLA-driven support operations.", "นำทีมไอที วางแผนเทคโนโลยี บริหารงบประมาณไอที และดูแลงานซัพพอร์ตตาม SLA"),
+    ],
+  },
+  {
+    company: L("Giant Blue System & Mainboard Service", "หจก.ไจแอนท์ บลู ซิสเต็ม / เมนบอร์ด เซอร์วิส"),
+    role: L("MIS Technician", "MIS Technician / ช่างเทคนิคคอมพิวเตอร์และเครือข่าย"),
+    period: { from: "2009", to: "2014" },
+    points: [
+      L("Maintained multi-branch office computer systems, hardware/mainboard repair and LAN/Wireless LAN networks.", "ดูแลระบบคอมพิวเตอร์และเครือข่าย LAN/Wireless LAN ทั้งในสำนักงานและหน้างานลูกค้า"),
+    ],
   },
 ];
 
-/**
- * Degrees and certifications, newest first. Empty on purpose: none is published on GitHub. The section is
- * hidden on the website and in the documents while this list is empty.
- */
-export const education: Localized[] = [];
+/** Degrees and certifications, newest first. The section is hidden on the website and in the documents when empty. */
+export const education: Localized[] = [
+  L("B.Sc. in Computer Science, Sukhothai Thammathirat Open University, 2022", "ปริญญาตรี วิทยาการคอมพิวเตอร์ มหาวิทยาลัยสุโขทัยธรรมาธิราช 2565"),
+  L("Higher Vocational Certificate in Computer Techniques, Prachin Buri Technical College, 2009", "ปวส. เทคนิคคอมพิวเตอร์ วิทยาลัยเทคนิคปราจีนบุรี 2552"),
+  L(
+    "Certifications: CompTIA Security+ (2017), CompTIA A+ & Network+ via Cybrary (2017), Responsive Web & HTML/CSS via Thai MOOC (2019)",
+    "ประกาศนียบัตร: CompTIA Security+ (2560), CompTIA A+ และ Network+ โดย Cybrary (2560), การพัฒนาเว็บและ HTML/CSS โดย Thai MOOC (2562)",
+  ),
+];
 
-/** Add a LinkedIn entry ({ id: "linkedin", ... }) here when a public profile URL is available. */
+/**
+ * Phone and street address go into the downloadable documents only; the website HTML shows a city-level location to
+ * reduce automated scraping. Flip showOnWebsite to publish a channel on the contact page as well.
+ */
 export const contactChannels: ContactChannel[] = [
   {
     id: "email",
@@ -95,14 +120,30 @@ export const contactChannels: ContactChannel[] = [
     value: L("picthaisky00@gmail.com", "picthaisky00@gmail.com"),
     href: "mailto:picthaisky00@gmail.com",
     showOnWebsite: true,
+    showInDocuments: true,
   },
   {
     id: "phone",
     label: L("Phone", "โทรศัพท์"),
     value: L("+66 99 179 5582", "099-179-5582"),
     href: "tel:+66991795582",
-    // Listed in the downloadable documents but not in the site HTML, to reduce automated scraping.
     showOnWebsite: false,
+    showInDocuments: true,
+  },
+  {
+    id: "line",
+    label: L("LINE ID", "LINE ID"),
+    value: L("picthaisky", "picthaisky"),
+    showOnWebsite: true,
+    showInDocuments: true,
+  },
+  {
+    id: "linkedin",
+    label: L("LinkedIn", "LinkedIn"),
+    value: L("linkedin.com/in/supachai-nilcha-142902138", "linkedin.com/in/supachai-nilcha-142902138"),
+    href: "https://www.linkedin.com/in/supachai-nilcha-142902138",
+    showOnWebsite: true,
+    showInDocuments: true,
   },
   {
     id: "github",
@@ -110,16 +151,29 @@ export const contactChannels: ContactChannel[] = [
     value: L("github.com/picthaisky", "github.com/picthaisky"),
     href: "https://github.com/picthaisky",
     showOnWebsite: true,
+    showInDocuments: true,
   },
   {
     id: "location",
     label: L("Location", "ที่ตั้ง"),
-    value: L("Chonburi, Thailand · open to remote and on-site work", "ชลบุรี ประเทศไทย · รับงานทั้งแบบ remote และ on-site"),
+    value: L("Si Racha, Chonburi, Thailand · open to remote and on-site work", "ศรีราชา ชลบุรี · รับงานทั้งแบบ remote และ on-site"),
     showOnWebsite: true,
+    showInDocuments: false,
+  },
+  {
+    id: "address",
+    label: L("Address", "ที่อยู่"),
+    value: L(
+      "392/39 Moo 10, Bang Phra, Si Racha, Chonburi 20110, Thailand · remote / Chonburi on-site",
+      "392/39 หมู่ 10 ต.บางพระ อ.ศรีราชา จ.ชลบุรี 20110 · ทำงานระยะไกล / ชลบุรี",
+    ),
+    showOnWebsite: false,
+    showInDocuments: true,
   },
 ];
 
 export const websiteContactChannels = contactChannels.filter((c) => c.showOnWebsite);
+export const documentContactChannels = contactChannels.filter((c) => c.showInDocuments);
 
 export type DocumentKind = "cv" | "resume" | "proposal";
 

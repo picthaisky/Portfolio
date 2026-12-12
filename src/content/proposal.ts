@@ -62,19 +62,19 @@ export const proposal = {
       name: L("Architecture assessment", "ประเมินสถาปัตยกรรม"),
       bestFor: L("Deciding how to modernize or scale", "ตัดสินใจแนวทางปรับปรุงหรือขยายระบบ"),
       includes: L("Workshops, assessment report, target architecture, roadmap", "Workshop รายงานประเมิน สถาปัตยกรรมเป้าหมาย และ roadmap"),
-      commercial: L("Fixed fee and duration agreed up front from a short scoping call", "ค่าบริการเหมาและระยะเวลาตกลงล่วงหน้าหลังคุยกำหนดขอบเขต"),
+      commercial: L("Fixed fee and duration, agreed after a short scoping call; subject to terms and conditions", "ค่าบริการเหมาและระยะเวลา ตกลงหลังคุยกำหนดขอบเขต เป็นไปตามเงื่อนไขและข้อตกลง"),
     },
     {
       name: L("Fixed-scope project", "โครงการขอบเขตชัดเจน"),
       bestFor: L("Well-defined systems or modules", "ระบบหรือโมดูลที่กำหนดขอบเขตได้ชัด"),
       includes: L("Blueprint, build, UAT, go-live, warranty period", "พิมพ์เขียว พัฒนา UAT ขึ้นระบบจริง และระยะรับประกัน"),
-      commercial: L("Quoted per scope after discovery; paid by milestone on acceptance", "เสนอราคาตามขอบเขตหลัง discovery และชำระตาม milestone เมื่อตรวจรับ"),
+      commercial: L("Milestone-based price quoted per scope after discovery; subject to terms and conditions", "ราคาตาม milestone เสนอตามขอบเขตหลัง discovery เป็นไปตามเงื่อนไขและข้อตกลง"),
     },
     {
       name: L("Dedicated architect / tech lead", "Architect / Tech lead ประจำทีม"),
       bestFor: L("Evolving products and in-house teams", "ผลิตภัณฑ์ที่พัฒนาต่อเนื่องและทีมภายใน"),
       includes: L("Architecture ownership, reviews, mentoring, delivery management", "ดูแลสถาปัตยกรรม review โค้ด พัฒนาทีม และบริหารการส่งมอบ"),
-      commercial: L("Monthly retainer or day rate, quoted per engagement", "ค่าบริการรายเดือนหรือรายวัน เสนอราคาตามแต่ละงาน"),
+      commercial: L("Monthly or day rate, quoted per engagement; subject to terms and conditions", "รายเดือนหรือรายวัน เสนอราคาตามแต่ละงาน เป็นไปตามเงื่อนไขและข้อตกลง"),
     },
   ],
   deliveryPhases: [

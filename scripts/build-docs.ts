@@ -25,14 +25,29 @@ import {
   WidthType,
   type IRunOptions,
 } from "docx";
-import { LOCALES, type CaseStudyProject, type Locale, type Localized, type Project } from "../src/content/types";
+import { LOCALES, type Locale } from "../src/content/types";
 import { formatPeriod } from "../src/lib/locale";
-import { contactChannels, documentFileName, education, experience, profile, skillGroups, type DocumentKind } from "../src/content/profile";
-import { flagshipProjects, getFlagship, listedProjects } from "../src/content/projects";
+import { documentFileName, education, experience, profile, skillGroups, type DocumentKind } from "../src/content/profile";
+import { flagshipProjects } from "../src/content/projects";
 import { portfolioStats } from "../src/content/stats";
 import { deliveryProcess, principles, referenceLayers } from "../src/content/approach";
 import { proposal } from "../src/content/proposal";
-import { domains } from "../src/content/domains";
+import {
+  CV_HIGHLIGHTS_PER_PROJECT,
+  DOC_META,
+  L,
+  LABELS,
+  PROPOSAL_HIGHLIGHTS_PER_PROJECT,
+  RESUME_SKILLS_PER_GROUP,
+  contactParts,
+  cvProjects,
+  documentDate,
+  keywords,
+  otherProjectsByDomain,
+  principleTitles,
+  projectMeta,
+  resumeProjects,
+} from "./document-content";
 
 const outDir = process.argv[2];
 if (!outDir) {
@@ -48,55 +63,6 @@ const MUTED = "475569";
 const A4 = { width: 11906, height: 16838 };
 const MARGIN = 1080; // 0.75"
 const CONTENT_WIDTH = A4.width - MARGIN * 2;
-
-const L = (text: Localized, locale: Locale) => text[locale];
-
-const LABELS = {
-  summary: { en: "Professional Summary", th: "สรุปโปรไฟล์" },
-  skills: { en: "Technical Skills", th: "ทักษะทางเทคนิค" },
-  selected: { en: "Selected Projects", th: "ผลงานที่คัดสรร" },
-  otherProjects: { en: "Additional Systems Delivered", th: "ระบบอื่น ๆ ที่ส่งมอบ" },
-  leadership: { en: "Architecture & Engineering Management", th: "การออกแบบสถาปัตยกรรมและบริหารการพัฒนา" },
-  experience: { en: "Experience", th: "ประสบการณ์ทำงาน" },
-  education: { en: "Education & Certifications", th: "การศึกษาและใบรับรอง" },
-  stack: { en: "Stack", th: "เทคโนโลยี" },
-  highlights: { en: "Highlights", th: "จุดเด่น" },
-  role: { en: "Role", th: "บทบาท" },
-  confidential: {
-    en: "Client names and source code are withheld under confidentiality; projects are described at architecture level.",
-    th: "ไม่เปิดเผยชื่อลูกค้าและซอร์สโค้ดตามข้อตกลงการรักษาความลับ ผลงานอธิบายในระดับสถาปัตยกรรม",
-  },
-  page: { en: "Page", th: "หน้า" },
-  preparedBy: { en: "Prepared by", th: "จัดทำโดย" },
-  preparedFor: { en: "Prepared for", th: "เสนอต่อ" },
-  date: { en: "Date", th: "วันที่" },
-  prospects: { en: "Prospective clients and partners", th: "ลูกค้าและพันธมิตรที่สนใจ" },
-  execSummary: { en: "Executive Summary", th: "บทสรุปผู้บริหาร" },
-  problems: { en: "Challenges We Solve", th: "โจทย์ที่เราช่วยแก้" },
-  services: { en: "Services", th: "บริการ" },
-  architecture: { en: "Architecture Approach", th: "แนวทางสถาปัตยกรรม" },
-  principles: { en: "Design principles", th: "หลักการออกแบบ" },
-  delivery: { en: "Delivery Methodology", th: "วิธีการส่งมอบงาน" },
-  quality: { en: "Quality gates", th: "Quality gates" },
-  caseStudies: { en: "Relevant Experience", th: "ผลงานที่เกี่ยวข้อง" },
-  engagement: { en: "Engagement Models", th: "รูปแบบการว่าจ้าง" },
-  model: { en: "Model", th: "รูปแบบ" },
-  bestFor: { en: "Best for", th: "เหมาะกับ" },
-  includes: { en: "Includes", th: "ครอบคลุม" },
-  commercial: { en: "Pricing basis", th: "หลักการคิดราคา" },
-  phases: { en: "Typical Delivery Phases", th: "ขั้นตอนการส่งมอบโดยทั่วไป" },
-  phase: { en: "Phase", th: "ขั้นตอน" },
-  outcome: { en: "Outcome", th: "ผลลัพธ์" },
-  assumptions: { en: "Assumptions", th: "สมมติฐาน" },
-  exclusions: { en: "Exclusions", th: "สิ่งที่ไม่รวมในขอบเขต" },
-  governance: { en: "Project Governance & Communication", th: "การกำกับโครงการและการสื่อสาร" },
-  nextSteps: { en: "Next Steps", th: "ขั้นตอนถัดไป" },
-  contact: { en: "Contact", th: "ติดต่อ" },
-  layer: { en: "Layer", th: "ชั้น" },
-  responsibility: { en: "Responsibility", th: "หน้าที่" },
-  technology: { en: "Technology", th: "เทคโนโลยี" },
-  byNumbers: { en: "By the numbers", th: "ตัวเลขสำคัญ" },
-} satisfies Record<string, Localized>;
 
 // ---------- primitives ----------
 const run = (text: string, opts: IRunOptions = {}) => new TextRun({ text, font: FONT, ...opts });
@@ -156,7 +122,7 @@ function table(columns: { header: string; width: number }[], rows: string[][]): 
 }
 
 function contactLine(locale: Locale): Paragraph {
-  const parts = contactChannels.map((c) => `${L(c.label, locale)}: ${L(c.value, locale)}`);
+  const parts = contactParts(locale).map((c) => `${c.label}: ${c.value}`);
   return new Paragraph({
     alignment: AlignmentType.LEFT,
     spacing: { after: 160 },
@@ -172,12 +138,6 @@ function nameBlock(locale: Locale): Paragraph[] {
   ];
 }
 
-const DOC_META: Record<DocumentKind, { title: string; subject: Localized }> = {
-  cv: { title: "Curriculum Vitae", subject: { en: "Curriculum vitae", th: "ประวัติการทำงานฉบับเต็ม" } },
-  resume: { title: "Resume", subject: { en: "One-page resume", th: "เรซูเม่ฉบับหนึ่งหน้า" } },
-  proposal: { title: "Proposal", subject: proposal.title },
-};
-
 function makeDoc(kind: DocumentKind, locale: Locale, children: (Paragraph | Table)[]): Document {
   const { title, subject } = DOC_META[kind];
   return new Document({
@@ -186,7 +146,7 @@ function makeDoc(kind: DocumentKind, locale: Locale, children: (Paragraph | Tabl
     title: `${profile.name.en} — ${title}`,
     subject: L(subject, locale),
     description: L(profile.headline, locale),
-    keywords: [profile.headline.en, ...skillGroups.flatMap((g) => g.items.slice(0, 3))].join(", "),
+    keywords: keywords(profile.headline.en, skillGroups.map((g) => g.items)),
     styles: {
       default: { document: { run: { font: FONT, size: 20, color: INK } } },
       paragraphStyles: [
@@ -265,43 +225,16 @@ function makeDoc(kind: DocumentKind, locale: Locale, children: (Paragraph | Tabl
   });
 }
 
-const projectMeta = (p: Project, locale: Locale) =>
-  `${L(p.context, locale)}  ·  ${formatPeriod(p.period, locale)}  ·  ${L(p.role, locale)}`;
-
-// Content budgets that keep the CV at ~4 pages and the Resume on one page (A4).
-const CV_HIGHLIGHTS_PER_PROJECT = 2;
-const RESUME_STACK_TAGS = 3;
-
-/** Chosen for breadth (enterprise, manufacturing, logistics, AI, platform, own SaaS) rather than listing order. */
-const CV_FEATURED = [
-  "enterprise-back-office-portal",
-  "manufacturing-execution-system",
-  "warehouse-control-system",
-  "export-shipping-platform",
-  "procurement-control-tower",
-  "ai-tax-invoice-capture",
-  "audit-capa-qms",
-  "devsecops-platform",
-  "senic-cloud-accounting",
-  "factory-performance-monitor",
-];
-const RESUME_FEATURED = ["enterprise-back-office-portal", "manufacturing-execution-system", "ai-tax-invoice-capture", "senic-cloud-accounting"];
-
-function featured(slugs: string[]): CaseStudyProject[] {
-  return slugs.map((slug) => {
-    const project = getFlagship(slug);
-    if (!project) throw new Error(`Featured project "${slug}" is not a case study in src/content.`);
-    return project;
-  });
-}
-
 /** Plain "Category: items" lines; applicant-tracking systems parse these more reliably than tables. */
-const skillLines = (locale: Locale, size?: number) =>
+const skillLines = (locale: Locale, opts: { size?: number; perGroup?: number } = {}) =>
   skillGroups.map(
     (g) =>
       new Paragraph({
         spacing: { after: 30 },
-        children: [run(`${L(g.name, locale)}: `, { bold: true, size }), run(g.items.join(", "), { size })],
+        children: [
+          run(`${L(g.name, locale)}: `, { bold: true, size: opts.size }),
+          run(g.items.slice(0, opts.perGroup).join(", "), { size: opts.size }),
+        ],
       }),
   );
 
@@ -310,9 +243,8 @@ const educationSection = (locale: Locale): Paragraph[] =>
 
 // ---------- CV (full) ----------
 function buildCv(locale: Locale): Document {
-  const detailed = featured(CV_FEATURED);
-  const detailedSlugs = new Set(detailed.map((p) => p.slug));
-  const others = listedProjects.filter((p) => !detailedSlugs.has(p.slug));
+  const detailed = cvProjects();
+  const others = otherProjectsByDomain(locale);
   const children: (Paragraph | Table)[] = [
     ...nameBlock(locale),
     heading(L(LABELS.summary, locale)),
@@ -329,7 +261,7 @@ function buildCv(locale: Locale): Document {
     ...skillLines(locale),
     // Domain coverage appears once, in "Additional Systems Delivered", to keep the CV within four pages.
     heading(L(LABELS.leadership, locale)),
-    ...principles.map((p) => bullet([run(`${L(p.title, locale)}: `, { bold: true }), run(L(p.body, locale))])),
+    para(principleTitles(principles.map((p) => L(p.title, locale))), { after: 100 }),
     heading(L(LABELS.selected, locale)),
     para(L(LABELS.confidential, locale), { size: 16, italics: true, color: MUTED }),
   ];
@@ -344,18 +276,8 @@ function buildCv(locale: Locale): Document {
     );
   }
   if (others.length) {
-    // One line per domain keeps the full catalogue visible without pushing the CV past ~4 pages.
-    children.push(heading(L(LABELS.otherProjects, locale)));
-    for (const d of domains) {
-      const inDomain = others.filter((p) => p.domain === d.id);
-      if (!inDomain.length) continue;
-      children.push(
-        bullet([
-          run(`${L(d.name, locale)}: `, { bold: true }),
-          run(inDomain.map((p) => L(p.title, locale)).join(" · ")),
-        ]),
-      );
-    }
+    // One line per domain keeps the full catalogue visible without pushing the CV past four pages.
+    children.push(heading(L(LABELS.otherProjects, locale)), ...others.map((o) => bullet([run(`${o.domain}: `, { bold: true }), run(o.titles)])));
   }
   children.push(...educationSection(locale));
   return makeDoc("cv", locale, children);
@@ -363,25 +285,24 @@ function buildCv(locale: Locale): Document {
 
 // ---------- Resume (1 page) ----------
 function buildResume(locale: Locale): Document {
-  const top = featured(RESUME_FEATURED);
+  const top = resumeProjects();
   const children: (Paragraph | Table)[] = [
     ...nameBlock(locale),
     heading(L(LABELS.summary, locale)),
     para(L(profile.summary, locale), { after: 60 }),
     heading(L(LABELS.experience, locale)),
-    ...experience.flatMap((e) => [
+    // One line per role keeps six roles on one page; achievements are in the CV and the selected projects below.
+    ...experience.map((e) =>
       bullet([run(`${L(e.role, locale)} · ${L(e.company, locale)} `, { bold: true, size: 19 }), run(`(${formatPeriod(e.period, locale)})`, { size: 19, color: MUTED })]),
-      // Current roles carry one achievement line; earlier roles stay as one line each to fit a single page.
-      ...(e.period.to === "present" ? e.points.slice(0, 1).map((x) => bullet([run(L(x, locale), { size: 18 })], 1)) : []),
-    ]),
+    ),
     heading(L(LABELS.skills, locale)),
-    ...skillLines(locale, 19),
+    ...skillLines(locale, { size: 19, perGroup: RESUME_SKILLS_PER_GROUP }),
     heading(L(LABELS.selected, locale)),
     ...top.map((p) =>
       bullet([
         run(`${L(p.title, locale)} — `, { bold: true, size: 19 }),
-        run(`${L(p.summary, locale)} `, { size: 19 }),
-        run(`[${p.stack.slice(0, RESUME_STACK_TAGS).join(", ")}]`, { size: 17, color: MUTED }),
+        // No stack tags here: they repeat the Skills section and cost a line per project.
+        run(L(p.summary, locale), { size: 19 }),
       ]),
     ),
     ...educationSection(locale),
@@ -391,12 +312,12 @@ function buildResume(locale: Locale): Document {
 
 // ---------- Proposal ----------
 function buildProposal(locale: Locale): Document {
-  const today = new Intl.DateTimeFormat(locale === "th" ? "th-TH" : "en-US", { dateStyle: "long" }).format(new Date());
+  const today = documentDate(locale);
   const children: (Paragraph | Table)[] = [
     new Paragraph({ spacing: { before: 2400 }, children: [] }),
     new Paragraph({ heading: HeadingLevel.TITLE, children: [run(L(proposal.title, locale))] }),
     para(L(proposal.subtitle, locale), { size: 26, color: ACCENT, after: 600 }),
-    labelled(L(LABELS.preparedFor, locale), L(LABELS.prospects, locale)),
+    labelled(L(LABELS.preparedFor, locale), L(LABELS.audience, locale)),
     labelled(L(LABELS.preparedBy, locale), `${L(profile.name, locale)} — ${L(profile.headline, locale)}`),
     labelled(L(LABELS.date, locale), today),
     new Paragraph({ children: [new PageBreak()] }),
@@ -442,7 +363,7 @@ function buildProposal(locale: Locale): Document {
       heading(L(p.title, locale), 2),
       para(projectMeta(p, locale), { size: 18, color: MUTED, after: 40, keepNext: true }),
       para(L(p.summary, locale), { after: 40 }),
-      ...p.highlights.slice(0, 2).map((h) => bullet(L(h, locale))),
+      ...p.highlights.slice(0, PROPOSAL_HIGHLIGHTS_PER_PROJECT).map((h) => bullet(L(h, locale))),
     ]),
 
     heading(`7. ${L(LABELS.engagement, locale)}`),
