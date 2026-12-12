@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { getDictionary } from "@/content/i18n";
 import { deliveryProcess, principles, referenceLayers } from "@/content/approach";
+import { pageMetadata } from "@/lib/seo";
 import { assertLocale, t } from "@/lib/locale";
 import { Container, StackList } from "@/components/ui";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/architecture">): Promise<Metadata> {
   const locale = assertLocale((await params).locale);
-  return { title: getDictionary(locale).architecture.title };
+  const dict = getDictionary(locale);
+  return pageMetadata({ locale, path: "architecture", title: dict.architecture.title, description: dict.architecture.intro });
 }
 
 export default async function ArchitecturePage({ params }: PageProps<"/[locale]/architecture">) {

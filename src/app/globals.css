@@ -8,6 +8,8 @@
   --border: #e2e8f0;
   --accent: #0f766e;
   --accent-soft: #ccfbf1;
+  /* Text on solid accent backgrounds; keeps WCAG AA contrast in both themes. */
+  --on-accent: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,6 +21,7 @@
     --border: #1f2937;
     --accent: #2dd4bf;
     --accent-soft: #134e4a;
+    --on-accent: #042f2e;
   }
 }
 
@@ -30,6 +33,7 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
   --font-sans: var(--font-plex-thai), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import type { DomainId } from "@/content/types";
 
 interface FilterOption {
@@ -18,14 +18,19 @@ export function ProjectExplorer({
   cards,
   filterLabel,
   emptyLabel,
+  statusTemplate,
 }: {
   options: FilterOption[];
   cards: { domain: DomainId; key: string; node: ReactNode }[];
   filterLabel: string;
   emptyLabel: string;
+  /** e.g. "Showing {shown} of {total} projects"; announced politely when the filter changes (WCAG 4.1.3). */
+  statusTemplate: string;
 }) {
   const [active, setActive] = useState<FilterOption["id"]>("all");
+  const resultsId = useId();
   const visible = active === "all" ? cards : cards.filter((c) => c.domain === active);
+  const status = statusTemplate.replace("{shown}", String(visible.length)).replace("{total}", String(cards.length));
 
   return (
     <div>
@@ -35,6 +40,7 @@ export function ProjectExplorer({
             key={o.id}
             type="button"
             aria-pressed={active === o.id}
+            aria-controls={resultsId}
             onClick={() => setActive(o.id)}
             className={`rounded-full border px-3 py-1 text-sm ${
               active === o.id
@@ -42,14 +48,19 @@ export function ProjectExplorer({
                 : "border-border text-muted hover:border-accent"
             }`}
           >
-            {o.label} <span className="text-xs opacity-70">({o.count})</span>
+            {o.label} <span className="text-xs">({o.count})</span>
           </button>
         ))}
       </div>
+      <p role="status" className="mt-4 text-sm text-muted">
+        {status}
+      </p>
       {visible.length === 0 ? (
-        <p className="mt-8 text-muted">{emptyLabel}</p>
+        <p id={resultsId} className="mt-4 text-muted">
+          {emptyLabel}
+        </p>
       ) : (
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul id={resultsId} data-testid="project-results" className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((c) => (
             <li key={c.key} className="relative">
               {c.node}

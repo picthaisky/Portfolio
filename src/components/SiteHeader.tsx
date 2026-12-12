@@ -25,7 +25,7 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
         </Link>
         <div className="flex items-center gap-4">
           <NavLinks items={items} />
-          <LocaleSwitch locale={locale} label={dict.common.switchLanguage} ariaLabel={dict.common.switchLanguageLabel} />
+          <LocaleSwitch locale={locale} label={dict.common.switchLanguage} context={dict.common.switchLanguageLabel} />
         </div>
       </div>
     </header>

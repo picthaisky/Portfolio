@@ -8,7 +8,6 @@ import { L } from "@/lib/locale";
 const MFG = L("Plastic-packaging manufacturer, Thailand", "ผู้ผลิตบรรจุภัณฑ์พลาสติก ประเทศไทย");
 const LEAD_TEAM = (n: number) =>
   L(`Solution architect & tech lead · team of ~${n}`, `Solution architect และ tech lead · ทีม ~${n} คน`);
-const SOLO = L("Architect & lead developer", "สถาปนิกระบบและนักพัฒนาหลัก");
 
 export const caseStudies: CaseStudyProject[] = [
   {
@@ -567,7 +566,7 @@ export const caseStudies: CaseStudyProject[] = [
     title: L("Centralized Secret & Configuration Platform", "แพลตฟอร์มจัดการ Secret และ Configuration ส่วนกลาง"),
     context: L("Enterprise platform team", "ทีมแพลตฟอร์มองค์กร"),
     period: { from: "2026-10", to: "present" },
-    role: SOLO,
+    role: L("Architect & lead developer (~79% of commits)", "สถาปนิกระบบและนักพัฒนาหลัก (~79% ของ commit)"),
     summary: L(
       "Self-hosted, Vault-style secret and config management with envelope encryption, scoped machine tokens, dynamic leases and live reload SDKs.",
       "ระบบจัดการ secret และ config แบบ self-hosted แนว Vault มี envelope encryption, machine token แบบจำกัดขอบเขต, dynamic lease และ SDK ที่ reload ค่าได้ทันที",
@@ -593,6 +592,7 @@ export const caseStudies: CaseStudyProject[] = [
       L("Prometheus metrics endpoint; images to GHCR and Portainer webhook deploy.", "Endpoint metrics สำหรับ Prometheus, image ไปที่ GHCR และ deploy ผ่าน Portainer webhook"),
     ],
     management: [
+      L("Pilot stage: deployed to UAT through GHCR and Portainer; a collaborator contributed the gateway-routes module and environment scoping.", "อยู่ในระยะ pilot: deploy ขึ้น UAT ผ่าน GHCR และ Portainer โดยมีผู้ร่วมพัฒนาทำโมดูล gateway-routes และการแยกขอบเขต environment"),
       L("Ten numbered design documents: research, blueprint, tech spec, deployment and integration case studies.", "เอกสารออกแบบ 10 ฉบับ: research, blueprint, tech spec, deployment และกรณีศึกษาการเชื่อมต่อ"),
     ],
     highlights: [
@@ -608,8 +608,8 @@ export const caseStudies: CaseStudyProject[] = [
     domain: "platform",
     title: L("Self-hosted DevSecOps Platform", "แพลตฟอร์ม DevSecOps แบบ self-hosted"),
     context: L("Enterprise platform team", "ทีมแพลตฟอร์มองค์กร"),
-    period: { from: "2026-08", to: "2026-12" },
-    role: SOLO,
+    period: { from: "2026-08", to: "present" },
+    role: L("Architect & lead developer (~97% of commits)", "สถาปนิกระบบและนักพัฒนาหลัก (~97% ของ commit)"),
     summary: L(
       "The standard delivery toolchain behind the systems in this portfolio, defined as code: CI, quality and security gates, registry, GitOps deploys and observability.",
       "ชุดเครื่องมือส่งมอบมาตรฐานที่อยู่เบื้องหลังระบบใน portfolio นี้ นิยามเป็นโค้ด: CI, quality และ security gate, registry, GitOps deploy และ observability",
@@ -636,6 +636,8 @@ export const caseStudies: CaseStudyProject[] = [
     ],
     management: [
       L("4 ADRs, 7 runbooks (backup/restore, rollback, incident, upgrades) and 3 SOPs (onboarding, release promotion, hotfix).", "ADR 4 ฉบับ, runbook 7 ฉบับ (backup/restore, rollback, incident, upgrade) และ SOP 3 ฉบับ (onboarding, promote release, hotfix)"),
+      L("In production: internal applications onboarded; Jenkins and SonarQube upgraded in place and patched through 2026.", "ใช้งานจริงแล้ว: นำระบบภายในขึ้นใช้งาน และอัปเกรด/แพตช์ Jenkins กับ SonarQube แบบ in-place ตลอดปี 2026"),
+      L("A companion reference standard documents 10 ADRs, 3 tool comparisons, a 15-stage pipeline template and restore drills.", "มีมาตรฐานอ้างอิงคู่กันที่บันทึก ADR 10 ฉบับ, การเปรียบเทียบเครื่องมือ 3 ชุด, template pipeline 15 ขั้น และการซ้อมกู้คืนระบบ"),
       L("Adopted as the delivery baseline by the enterprise projects in this portfolio.", "ใช้เป็นมาตรฐานการส่งมอบของโปรเจกต์องค์กรใน portfolio นี้"),
     ],
     highlights: [
@@ -652,7 +654,7 @@ export const caseStudies: CaseStudyProject[] = [
     title: L("Enterprise Data Lakehouse on ClickHouse", "Enterprise Data Lakehouse บน ClickHouse"),
     context: L("Enterprise data platform team", "ทีมแพลตฟอร์มข้อมูลองค์กร"),
     period: { from: "2026-09", to: "2026-11" },
-    role: SOLO,
+    role: L("Architect & lead developer (~98% of commits)", "สถาปนิกระบบและนักพัฒนาหลัก (~98% ของ commit)"),
     summary: L(
       "Medallion lakehouse with S3 cold tiering, dbt models, ingestion connectors, streaming, a serving API and a governed BI layer.",
       "Lakehouse แบบ medallion พร้อม cold tier บน S3, dbt model, connector นำเข้าข้อมูล, streaming, serving API และชั้น BI ที่มีการกำกับ",
@@ -677,6 +679,7 @@ export const caseStudies: CaseStudyProject[] = [
       L("CI validates every compose stack, ClickHouse config and hardcoded-secret scan; image publishing for UAT and production.", "CI ตรวจทุก compose stack, config ของ ClickHouse และสแกน secret ที่ hardcode พร้อม publish image สำหรับ UAT และ production"),
     ],
     management: [
+      L("Pilot stage: validated on a single host; multi-host production deployment is documented as not yet ready.", "อยู่ในระยะ pilot: ทดสอบบนเครื่องเดียวแล้ว ส่วนการ deploy production แบบหลายเครื่องบันทึกไว้ว่ายังไม่พร้อม"),
       L("6 ADRs, 8 runbooks, a PoC acceptance plan and candid implementation-status notes.", "ADR 6 ฉบับ, runbook 8 ฉบับ, แผนตรวจรับ PoC และบันทึกสถานะการพัฒนาอย่างตรงไปตรงมา"),
     ],
     highlights: [
@@ -685,6 +688,53 @@ export const caseStudies: CaseStudyProject[] = [
       L("6 ADRs, 8 runbooks", "ADR 6 ฉบับ, runbook 8 ฉบับ"),
     ],
     stack: ["ClickHouse", "dbt", "Python", "FastAPI", "Kafka / Redpanda", "Superset", "MinIO / S3", "Prometheus", "Grafana", "GitHub Actions"],
+  },
+  {
+    slug: "senic-cloud-accounting",
+    tier: 1,
+    domain: "saas",
+    title: L("SENIC Cloud Accounting — Multi-tenant SaaS for Thai SMEs", "SENIC Cloud Accounting — ระบบบัญชีออนไลน์ multi-tenant สำหรับ SME ไทย"),
+    context: L("Own product · Thai SMEs", "ผลิตภัณฑ์ของตัวเอง · SME ไทย"),
+    period: { from: "2025-10", to: "present" },
+    role: L("Founder, architect & lead developer (~83% of commits)", "ผู้ก่อตั้ง สถาปนิก และนักพัฒนาหลัก (~83% ของ commit)"),
+    summary: L(
+      "End-to-end accounting — sales/AR, purchasing/AP, inventory costing, general ledger, banking and Thai tax — for many companies on one platform.",
+      "ระบบบัญชีครบวงจร ทั้งขาย/ลูกหนี้ ซื้อ/เจ้าหนี้ ต้นทุนสินค้าคงคลัง บัญชีแยกประเภท ธนาคาร และภาษีไทย สำหรับหลายบริษัทบนแพลตฟอร์มเดียว",
+    ),
+    problem: L(
+      "Thai SMEs need one online system that carries documents through to ledger postings and stays compliant with Thai tax filing (VAT, withholding tax, Revenue Department files, e-Tax) — while many companies share the same platform safely.",
+      "SME ไทยต้องการระบบออนไลน์เดียวที่พาเอกสารไปจนถึงการลงบัญชี และรองรับการยื่นภาษีไทย (VAT, ภาษีหัก ณ ที่จ่าย, ไฟล์กรมสรรพากร, e-Tax) โดยหลายบริษัทใช้แพลตฟอร์มเดียวกันได้อย่างปลอดภัย",
+    ),
+    solution: L(
+      "A .NET 10 API with an Angular 20 SPA: sales, purchases, inventory (FIFO / weighted average, landed cost), a rules-based posting engine with accounting periods, bank import and reconciliation, Thai tax reports, an approvals engine, subscriptions and entitlements, plus a private integration API for the SENIC tenants platform.",
+      "API บน .NET 10 คู่กับ Angular 20 SPA ครอบคลุมขาย ซื้อ สินค้าคงคลัง (FIFO / ถัวเฉลี่ย, landed cost), posting engine แบบ rule-based พร้อมงวดบัญชี, นำเข้าและกระทบยอดธนาคาร, รายงานภาษีไทย, approvals engine, subscription และสิทธิ์การใช้งาน และ API เชื่อมต่อแบบ private กับแพลตฟอร์ม tenant ของ SENIC",
+    ),
+    architecture: {
+      style: L("Clean Architecture modular monolith (DDD, CQRS via MediatR) with shared-schema multi-tenancy", "Clean Architecture แบบ modular monolith (DDD, CQRS ด้วย MediatR) และ multi-tenancy แบบ shared schema"),
+      points: [
+        L("Tenant bound to a JWT claim and cross-checked against the request header; isolation guarded by negative and guardrail tests.", "ผูก tenant กับ claim ใน JWT และตรวจซ้ำกับ header ของ request พร้อม negative test และ guardrail test ป้องกันข้อมูลข้าม tenant"),
+        L("Field-level AES-256-GCM encryption with an HMAC blind index for tax and national IDs (PDPA).", "เข้ารหัสระดับฟิลด์ด้วย AES-256-GCM พร้อม HMAC blind index สำหรับเลขผู้เสียภาษีและเลขบัตรประชาชน (PDPA)"),
+        L("Integration API on a separate private port with hashed service keys and a peer allow-list.", "API เชื่อมต่อแยกบน private port ใช้ service key แบบ hash และ allow-list"),
+        L("Idempotency, optimistic concurrency and feature flags for risky modules.", "Idempotency, optimistic concurrency และ feature flag สำหรับโมดูลที่มีความเสี่ยง"),
+      ],
+    },
+    engineering: [
+      L("~96 API controllers, ~240 EF Core migrations and 20 frontend feature modules.", "~96 API controller, ~240 EF Core migration และ 20 โมดูลฝั่ง frontend"),
+      L("Per the project's sign-off report: ~12,600 passing backend tests (incl. PostgreSQL integration and a migration Up/Down/Up chain test) and ~4,000 frontend tests at ~84% statement coverage.", "ตามรายงาน sign-off ของโปรเจกต์: backend test ผ่าน ~12,600 รายการ (รวม integration บน PostgreSQL และ test migration Up/Down/Up) และ frontend test ~4,000 รายการ coverage ~84%"),
+      L("71 architecture-guardrail test files, Playwright e2e and k6 load / stress / soak / multi-tenant scripts.", "Architecture guardrail test 71 ไฟล์, Playwright e2e และสคริปต์ k6 แบบ load / stress / soak / multi-tenant"),
+      L("OpenTelemetry metrics, Prometheus alert rules with contract tests, Grafana dashboards; pre-deploy, scheduled and off-site backups.", "OpenTelemetry metrics, Prometheus alert rule พร้อม contract test, Grafana dashboard และ backup ก่อน deploy, ตามรอบ และนอกสถานที่"),
+    ],
+    management: [
+      L("25 ADRs — including a reversal from Kubernetes/Helm to Portainer Compose to match sibling products and cut operating cost.", "ADR 25 ฉบับ รวมถึงการตัดสินใจถอยจาก Kubernetes/Helm มาใช้ Portainer Compose ให้ตรงกับผลิตภัณฑ์อื่นและลดต้นทุนการดูแล"),
+      L("~97 pull requests; specialised AI agents (tenancy security auditor, Thai tax compliance, accounting correctness) review changes under the same gates.", "Pull request ~97 รายการ และใช้ AI agent เฉพาะทาง (ตรวจความปลอดภัย tenant, ภาษีไทย, ความถูกต้องทางบัญชี) review งานภายใต้ gate เดียวกัน"),
+      L("Pilot stage: release, rollout and DR runbooks are in place; e-Tax provider integration and legal sign-off are pending.", "อยู่ในระยะ pilot: มี runbook สำหรับ release, rollout และ DR แล้ว ส่วนการเชื่อม e-Tax provider จริงและการรับรองด้านกฎหมายยังรอดำเนินการ"),
+    ],
+    highlights: [
+      L("~12,600 backend + ~4,000 frontend tests", "Test backend ~12,600 + frontend ~4,000 รายการ"),
+      L("Field-level PII encryption", "เข้ารหัสข้อมูลส่วนบุคคลระดับฟิลด์"),
+      L("25 architecture decision records", "บันทึกการตัดสินใจเชิงสถาปัตยกรรม 25 ฉบับ"),
+    ],
+    stack: [".NET 10", "MediatR", "EF Core", "PostgreSQL 16", "Redis", "Hangfire", "Angular 20", "NgRx", "OpenTelemetry", "Playwright", "k6", "GitHub Actions"],
   },
   {
     slug: "senic-billing",

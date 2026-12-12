@@ -1,6 +1,7 @@
 import type { Locale } from "@/content/types";
 import type { Dictionary } from "@/content/i18n";
-import { documentFiles } from "@/content/profile";
+import { documentPath } from "@/content/profile";
+import { withBasePath } from "@/lib/site";
 
 export function DownloadLinks({ locale, dict, compact = false }: { locale: Locale; dict: Dictionary; compact?: boolean }) {
   const docs = [
@@ -13,7 +14,7 @@ export function DownloadLinks({ locale, dict, compact = false }: { locale: Local
       {docs.map((d) => (
         <li key={d.key}>
           <a
-            href={documentFiles[d.key][locale]}
+            href={withBasePath(documentPath(d.key, locale))}
             download
             className={
               compact

@@ -45,6 +45,8 @@ const en = {
     filterLabel: "Filter by domain",
     empty: "No projects in this domain yet.",
     count: (n: number) => `${n} projects`,
+    /** Passed to a client component, so it is a template rather than a function: {shown} and {total} are replaced. */
+    showing: "Showing {shown} of {total} projects",
   },
   caseStudy: {
     problem: "Problem",
@@ -53,6 +55,17 @@ const en = {
     engineering: "Engineering practices",
     management: "Delivery & management",
     highlights: "Highlights",
+    decisions: "Key decisions & trade-offs",
+    why: "Why",
+    diagram: "Architecture overview",
+    diagramCaption: "Concept-level view. Component names are generic; internal system names and hosts are omitted.",
+    lanes: {
+      clients: "Users & channels",
+      edge: "Entry & identity",
+      services: "Application",
+      data: "Data & messaging",
+      external: "Integrations",
+    },
   },
   architecture: {
     title: "Architecture & engineering approach",
@@ -127,6 +140,7 @@ const th: Dictionary = {
     filterLabel: "กรองตามโดเมน",
     empty: "ยังไม่มีผลงานในโดเมนนี้",
     count: (n: number) => `${n} โปรเจกต์`,
+    showing: "แสดง {shown} จาก {total} โปรเจกต์",
   },
   caseStudy: {
     problem: "ปัญหา",
@@ -135,6 +149,17 @@ const th: Dictionary = {
     engineering: "แนวปฏิบัติด้านวิศวกรรม",
     management: "การส่งมอบและบริหารการพัฒนา",
     highlights: "จุดเด่น",
+    decisions: "การตัดสินใจสำคัญและข้อแลกเปลี่ยน",
+    why: "เหตุผล",
+    diagram: "ภาพรวมสถาปัตยกรรม",
+    diagramCaption: "ภาพระดับแนวคิด ใช้ชื่อส่วนประกอบแบบทั่วไป ไม่แสดงชื่อระบบภายในหรือ host",
+    lanes: {
+      clients: "ผู้ใช้และช่องทาง",
+      edge: "ทางเข้าและการยืนยันตัวตน",
+      services: "แอปพลิเคชัน",
+      data: "ข้อมูลและ messaging",
+      external: "ระบบที่เชื่อมต่อ",
+    },
   },
   architecture: {
     title: "แนวทางสถาปัตยกรรมและวิศวกรรม",

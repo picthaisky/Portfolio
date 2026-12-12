@@ -27,7 +27,7 @@ export interface Domain {
 /** Tier 1 = flagship case study with its own page; Tier 2 = card in the catalogue. */
 export type Tier = 1 | 2;
 
-/** "present" marks work that is still active. Dates are YYYY-MM. */
+/** "present" marks work that is still active. Dates are YYYY-MM, or YYYY when the month is not known. */
 export interface Period {
   from: string;
   to: string | "present";
@@ -72,6 +72,42 @@ export interface SkillGroup {
 export interface Experience {
   company: Localized;
   role: Localized;
-  period: string;
+  period: Period;
   points: Localized[];
+}
+
+/** An architecture decision with its reasoning, written ADR-style for the case-study page. */
+export interface KeyDecision {
+  decision: Localized;
+  rationale: Localized;
+}
+
+/**
+ * Concept-level architecture view: generic component names only (no internal system names or hosts).
+ * Lanes render left to right: who uses it → entry/identity → application → data → external systems.
+ */
+export interface ArchitectureDiagram {
+  clients: string[];
+  edge: string[];
+  services: string[];
+  data: string[];
+  external: string[];
+}
+
+export interface CaseStudyDetails {
+  decisions: KeyDecision[];
+  diagram: ArchitectureDiagram;
+}
+
+export type ContactChannelId = "email" | "phone" | "line" | "linkedin" | "github" | "location" | "address";
+
+export interface ContactChannel {
+  id: ContactChannelId;
+  label: Localized;
+  value: Localized;
+  href?: string;
+  /** Shown in the website HTML. False keeps a channel out of easy scraping (e.g. a phone number). */
+  showOnWebsite: boolean;
+  /** Shown in the CV, Resume and Proposal. */
+  showInDocuments: boolean;
 }

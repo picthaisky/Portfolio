@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getDictionary } from "@/content/i18n";
 import { domains } from "@/content/domains";
 import { listedProjects } from "@/content/projects";
+import { pageMetadata } from "@/lib/seo";
 import { assertLocale, t } from "@/lib/locale";
 import { Container } from "@/components/ui";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -9,7 +10,8 @@ import { ProjectExplorer } from "@/components/ProjectExplorer";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/projects">): Promise<Metadata> {
   const locale = assertLocale((await params).locale);
-  return { title: getDictionary(locale).projects.title };
+  const dict = getDictionary(locale);
+  return pageMetadata({ locale, path: "projects", title: dict.projects.title, description: dict.projects.intro });
 }
 
 export default async function ProjectsPage({ params }: PageProps<"/[locale]/projects">) {
@@ -37,6 +39,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[locale]/proj
           options={options}
           filterLabel={dict.projects.filterLabel}
           emptyLabel={dict.projects.empty}
+          statusTemplate={dict.projects.showing}
           cards={listedProjects.map((p) => ({
             key: p.slug,
             domain: p.domain,

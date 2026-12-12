@@ -6,6 +6,11 @@ import { getDictionary } from "@/content/i18n";
 import { domainById } from "@/content/domains";
 import { flagshipProjects, getFlagship } from "@/content/projects";
 import { assertLocale, formatPeriod, href, t } from "@/lib/locale";
+import { pageMetadata, serializeJsonLd } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site";
+import { getCaseStudyDetails } from "@/content/case-study-details";
+import { profile } from "@/content/profile";
+import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { BulletList, Container, StackList } from "@/components/ui";
 
 export const dynamicParams = false;
@@ -19,7 +24,13 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/projects
   const locale = assertLocale(raw);
   const project = getFlagship(slug);
   if (!project) return {};
-  return { title: t(project.title, locale), description: t(project.summary, locale) };
+  return pageMetadata({
+    locale,
+    path: `projects/${project.slug}`,
+    title: t(project.title, locale),
+    description: t(project.summary, locale),
+    type: "article",
+  });
 }
 
 export default async function CaseStudyPage({ params }: PageProps<"/[locale]/projects/[slug]">) {
@@ -29,6 +40,19 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/pro
   if (!project) notFound();
   const dict = getDictionary(locale);
   const cs = dict.caseStudy;
+  const details = getCaseStudyDetails(project.slug);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: t(project.title, locale),
+    description: t(project.summary, locale),
+    inLanguage: locale,
+    url: absoluteUrl(href(locale, `projects/${project.slug}`)),
+    keywords: project.stack.join(", "),
+    genre: t(domainById(project.domain).name, locale),
+    author: { "@type": "Person", name: t(profile.name, locale), url: absoluteUrl(href(locale)) },
+    ...(project.publicUrl ? { codeRepository: project.publicUrl } : {}),
+  };
 
   const blocks = [
     { id: "problem", title: cs.problem, body: <p>{t(project.problem, locale)}</p> },
@@ -43,12 +67,34 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/pro
         </>
       ),
     },
+    { id: "diagram", title: cs.diagram, body: <ArchitectureDiagram diagram={details.diagram} dict={dict} /> },
+    {
+      id: "decisions",
+      title: cs.decisions,
+      body: (
+        <ol className="space-y-4">
+          {details.decisions.map((d, i) => (
+            <li key={d.decision.en} className="rounded-xl border border-border bg-surface p-5">
+              <h3 className="font-semibold">
+                <span className="mr-2 font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
+                {t(d.decision, locale)}
+              </h3>
+              <p className="mt-2 text-muted">
+                <span className="font-medium text-foreground">{cs.why}: </span>
+                {t(d.rationale, locale)}
+              </p>
+            </li>
+          ))}
+        </ol>
+      ),
+    },
     { id: "engineering", title: cs.engineering, body: <BulletList items={project.engineering.map((x) => t(x, locale))} /> },
     { id: "management", title: cs.management, body: <BulletList items={project.management.map((x) => t(x, locale))} /> },
   ];
 
   return (
     <article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <header className="border-b border-border bg-surface">
         <Container className="py-12 sm:py-16">
           <Link href={href(locale, "projects")} className="text-sm text-muted hover:text-accent">

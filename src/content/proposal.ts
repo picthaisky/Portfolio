@@ -5,12 +5,19 @@ export interface EngagementModel {
   name: Localized;
   bestFor: Localized;
   includes: Localized;
+  /** Pricing basis, not an amount. */
   commercial: Localized;
+}
+
+export interface DeliveryPhase {
+  name: Localized;
+  outcome: Localized;
 }
 
 /**
  * Capability proposal shared by the website and the generated Proposal document.
- * Commercial terms are intentionally [TODO]: pricing must come from the owner, not be invented.
+ * Commercial terms state the pricing basis only. Amounts are quoted per engagement after discovery, so no figure is
+ * published here.
  */
 export const proposal = {
   title: L("Enterprise Software Architecture & Delivery", "บริการออกแบบสถาปัตยกรรมและพัฒนาระบบองค์กร"),
@@ -55,20 +62,38 @@ export const proposal = {
       name: L("Architecture assessment", "ประเมินสถาปัตยกรรม"),
       bestFor: L("Deciding how to modernize or scale", "ตัดสินใจแนวทางปรับปรุงหรือขยายระบบ"),
       includes: L("Workshops, assessment report, target architecture, roadmap", "Workshop รายงานประเมิน สถาปัตยกรรมเป้าหมาย และ roadmap"),
-      commercial: L("Subject to terms and conditions: fixed fee / duration", "เป็นไปตามเงื่อนไขและข้อตกลง: ค่าบริการเหมา / ระยะเวลา"),
+      commercial: L("Fixed fee and duration, agreed after a short scoping call; subject to terms and conditions", "ค่าบริการเหมาและระยะเวลา ตกลงหลังคุยกำหนดขอบเขต เป็นไปตามเงื่อนไขและข้อตกลง"),
     },
     {
       name: L("Fixed-scope project", "โครงการขอบเขตชัดเจน"),
       bestFor: L("Well-defined systems or modules", "ระบบหรือโมดูลที่กำหนดขอบเขตได้ชัด"),
       includes: L("Blueprint, build, UAT, go-live, warranty period", "พิมพ์เขียว พัฒนา UAT ขึ้นระบบจริง และระยะรับประกัน"),
-      commercial: L("Subject to terms and conditions: milestone-based pricing", "เป็นไปตามเงื่อนไขและข้อตกลง: ราคาตาม milestone"),
+      commercial: L("Milestone-based price quoted per scope after discovery; subject to terms and conditions", "ราคาตาม milestone เสนอตามขอบเขตหลัง discovery เป็นไปตามเงื่อนไขและข้อตกลง"),
     },
     {
       name: L("Dedicated architect / tech lead", "Architect / Tech lead ประจำทีม"),
       bestFor: L("Evolving products and in-house teams", "ผลิตภัณฑ์ที่พัฒนาต่อเนื่องและทีมภายใน"),
       includes: L("Architecture ownership, reviews, mentoring, delivery management", "ดูแลสถาปัตยกรรม review โค้ด พัฒนาทีม และบริหารการส่งมอบ"),
-      commercial: L("Subject to terms and conditions: monthly / day rate", "เป็นไปตามเงื่อนไขและข้อตกลง: รายเดือน / รายวัน"),
+      commercial: L("Monthly or day rate, quoted per engagement; subject to terms and conditions", "รายเดือนหรือรายวัน เสนอราคาตามแต่ละงาน เป็นไปตามเงื่อนไขและข้อตกลง"),
     },
+  ],
+  deliveryPhases: [
+    { name: L("Discovery", "ค้นหาความต้องการ"), outcome: L("Goals, constraints, current-state review and a written scope", "เป้าหมาย ข้อจำกัด ทบทวนระบบปัจจุบัน และขอบเขตงานเป็นลายลักษณ์อักษร") },
+    { name: L("Blueprint", "พิมพ์เขียว"), outcome: L("Target architecture, ADRs, backlog, risks and release plan", "สถาปัตยกรรมเป้าหมาย ADR backlog ความเสี่ยง และแผน release") },
+    { name: L("Build in increments", "พัฒนาเป็นรอบ"), outcome: L("Working software demonstrated every week, behind CI quality gates", "สาธิตซอฟต์แวร์ที่ใช้งานได้ทุกสัปดาห์ ผ่าน quality gate ใน CI") },
+    { name: L("UAT & go-live", "UAT และขึ้นระบบจริง"), outcome: L("Business sign-off, data migration, cut-over and rollback plan", "ตรวจรับโดยฝ่ายธุรกิจ ย้ายข้อมูล cut-over และแผน rollback") },
+    { name: L("Handover & warranty", "ส่งมอบและรับประกัน"), outcome: L("Source, documentation, runbooks and pipeline handed over; defects fixed during warranty", "ส่งมอบซอร์สโค้ด เอกสาร runbook และ pipeline พร้อมแก้ไขข้อบกพร่องในระยะรับประกัน") },
+  ] satisfies DeliveryPhase[],
+  assumptions: [
+    L("Timeline and price are confirmed in writing after discovery, against an agreed scope", "ระยะเวลาและราคายืนยันเป็นลายลักษณ์อักษรหลัง discovery ตามขอบเขตที่ตกลงร่วมกัน"),
+    L("The client names a product owner who can make decisions and attend weekly reviews", "ลูกค้ากำหนดผู้รับผิดชอบที่ตัดสินใจได้และเข้าร่วมทบทวนงานรายสัปดาห์"),
+    L("Access to systems, test data and integration partners is provided on time", "ลูกค้าจัดเตรียมสิทธิ์เข้าระบบ ข้อมูลทดสอบ และการประสานคู่ค้าที่ต้องเชื่อมต่อตามกำหนด"),
+    L("Changes to scope go through a change request with impact on time and cost", "การเปลี่ยนขอบเขตงานผ่าน change request พร้อมประเมินผลกระทบต่อเวลาและค่าใช้จ่าย"),
+  ],
+  exclusions: [
+    L("Hardware, software licences and cloud or hosting fees, unless agreed", "ฮาร์ดแวร์ ค่าลิขสิทธิ์ซอฟต์แวร์ และค่า cloud หรือ hosting เว้นแต่ตกลงไว้"),
+    L("Third-party vendor work, such as SAP configuration on the vendor side", "งานของผู้ขายรายอื่น เช่น การตั้งค่า SAP ฝั่งผู้ให้บริการ"),
+    L("24/7 operations support after the warranty period, unless contracted separately", "การดูแลระบบตลอด 24 ชั่วโมงหลังระยะรับประกัน เว้นแต่ทำสัญญาแยก"),
   ],
   governance: [
     L("Weekly progress review with a demo of working software", "ทบทวนความคืบหน้ารายสัปดาห์พร้อมสาธิตซอฟต์แวร์ที่ใช้งานได้"),
