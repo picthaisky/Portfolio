@@ -1,9 +1,10 @@
-import type { Experience, Locale, Localized, SkillGroup } from "./types";
+import type { ContactChannel, Experience, Locale, Localized, SkillGroup } from "./types";
 import { L } from "@/lib/locale";
 
 /**
- * Personal data comes from the owner's public GitHub profile README. Anything GitHub cannot confirm is
- * marked [TODO] on purpose; `npm run check:release` fails while any remain.
+ * Personal data comes from the owner's own public GitHub profile and previous portfolio (picthaisky/Portfolio).
+ * Nothing here is invented: optional facts that are not published anywhere (LinkedIn, education) are left out
+ * and their sections are hidden until they are added.
  */
 export const profile = {
   // Thai pages use the romanized name; replace `th` with the Thai spelling if preferred.
@@ -36,19 +37,19 @@ export const profile = {
 
 export const skillGroups: SkillGroup[] = [
   { name: L("Architecture", "สถาปัตยกรรม"), items: ["Clean Architecture", "DDD", "CQRS / MediatR", "Modular monolith", "Microservices", "API gateway (YARP)", "Transactional outbox", "Multi-tenancy", "Offline-first PWA", "ADRs"] },
-  { name: L("Backend", "Backend"), items: ["C# / .NET 10", "ASP.NET Core", "EF Core", "SignalR", "MassTransit", "Python / FastAPI", "Go / Fiber", "REST / OpenAPI"] },
-  { name: L("Frontend", "Frontend"), items: ["React 19", "Angular 21", "TypeScript", "TanStack Query", "Zustand", "Tailwind CSS", "PWA / IndexedDB", "React Native"] },
-  { name: L("Data & integration", "ข้อมูลและการเชื่อมต่อ"), items: ["SQL Server", "PostgreSQL", "Redis", "ClickHouse", "dbt", "RabbitMQ", "Kafka", "SAP RFC / ABAP", "OPC UA", "MinIO / S3"] },
+  { name: L("Backend", "Backend"), items: ["C# / .NET 10", "ASP.NET Core", "EF Core", "SignalR", "MassTransit", "Python / FastAPI", "Go / Fiber", "Java / Spring Boot", "REST / OpenAPI"] },
+  { name: L("Frontend", "Frontend"), items: ["React 19", "Angular 21", "Angular Material", "TypeScript", "TanStack Query", "Zustand", "Tailwind CSS", "PWA / IndexedDB", "React Native"] },
+  { name: L("Data & integration", "ข้อมูลและการเชื่อมต่อ"), items: ["SQL Server", "PostgreSQL", "Oracle", "MySQL", "MongoDB", "Redis", "ClickHouse", "dbt", "RabbitMQ", "Kafka", "SAP RFC / ABAP", "OPC UA", "MinIO / S3"] },
   { name: L("AI", "AI"), items: ["LLM document extraction", "RAG", "LangGraph agents", "OCR", "XGBoost / scikit-learn", "AI-assisted engineering workflows"] },
-  { name: L("DevSecOps & operations", "DevSecOps และการปฏิบัติการ"), items: ["Docker", "Jenkins", "GitHub Actions", "SonarQube", "Trivy / SBOM", "Gitleaks", "Harbor", "Portainer", "Kubernetes", "Prometheus / Grafana / Loki", "OpenTelemetry", "Proxmox VE", "Linux / Windows Server"] },
+  { name: L("DevSecOps & operations", "DevSecOps และการปฏิบัติการ"), items: ["Docker", "Jenkins", "GitHub Actions", "SonarQube", "Trivy / SBOM", "Gitleaks", "Harbor", "Portainer", "Kubernetes", "Nginx / IIS", "Prometheus / Grafana / Loki", "OpenTelemetry", "Proxmox VE", "Linux / Windows Server"] },
   { name: L("Quality", "คุณภาพ"), items: ["xUnit", "Testcontainers", "Architecture tests", "Contract tests", "Vitest", "Playwright", "k6"] },
 ];
 
 export const experience: Experience[] = [
   {
     company: L("Kings Pack Industrial", "Kings Pack Industrial"),
-    role: L("Full-Stack Software Developer [TODO: confirm current title]", "Full-Stack Software Developer [TODO: ยืนยันตำแหน่งปัจจุบัน]"),
-    period: "2023 – Present",
+    role: L("Full-Stack Software Developer", "นักพัฒนาซอฟต์แวร์ Full-Stack"),
+    period: { from: "2023-07", to: "present" },
     points: [
       L("Design and deliver enterprise systems on .NET, React and Angular across manufacturing, supply chain, quality, HR and finance (see case studies).", "ออกแบบและส่งมอบระบบองค์กรบน .NET, React และ Angular ด้านการผลิต ซัพพลายเชน คุณภาพ HR และการเงิน (ดูกรณีศึกษา)"),
       L("Define the shared architecture, API-gateway/identity model and DevSecOps release pipeline used across teams.", "กำหนดสถาปัตยกรรมกลาง, โมเดล API gateway/identity และ DevSecOps release pipeline ที่หลายทีมใช้ร่วมกัน"),
@@ -57,8 +58,8 @@ export const experience: Experience[] = [
   },
   {
     company: L("SENIC (own business)", "SENIC (ธุรกิจของตัวเอง)"),
-    role: L("Founder & SaaS Architect [TODO: confirm]", "ผู้ก่อตั้งและ SaaS Architect [TODO: ยืนยัน]"),
-    period: "2025 – Present",
+    role: L("Founder & Software Architect", "ผู้ก่อตั้งและ Software Architect"),
+    period: { from: "2025-10", to: "present" },
     points: [
       L("Build multi-tenant SaaS products — billing/e-Tax, POS and a shared tenants & subscription control plane.", "พัฒนาผลิตภัณฑ์ SaaS แบบ multi-tenant ได้แก่ ระบบออกเอกสาร/e-Tax, POS และ control plane กลางสำหรับ tenant และ subscription"),
     ],
@@ -66,7 +67,7 @@ export const experience: Experience[] = [
   {
     company: L("Sriracha Cancer Alliance Hospital", "Sriracha Cancer Alliance Hospital"),
     role: L("IT System Administrator", "IT System Administrator"),
-    period: "2018 – 2022",
+    period: { from: "2018", to: "2022" },
     points: [
       L("Designed and managed the hospital's IT infrastructure.", "ออกแบบและดูแลโครงสร้างพื้นฐานไอทีของโรงพยาบาล"),
       L("Led virtualization (Proxmox) and disaster-recovery planning.", "นำการวางระบบ virtualization (Proxmox) และแผน disaster recovery"),
@@ -75,26 +76,62 @@ export const experience: Experience[] = [
   {
     company: L("Rest At 88 Co., Ltd.", "Rest At 88 Co., Ltd."),
     role: L("IT Supervisor", "IT Supervisor"),
-    period: "2014 – 2018",
+    period: { from: "2014", to: "2018" },
     points: [L("Led the IT team, technology planning and IT processes.", "นำทีมไอที วางแผนเทคโนโลยี และกระบวนการงานไอที")],
   },
 ];
 
-export const education: Localized[] = [
-  L("[TODO: Degree, institution, year]", "[TODO: วุฒิการศึกษา สถาบัน ปีที่จบ]"),
-  L("[TODO: Certifications, if any]", "[TODO: ใบรับรอง (ถ้ามี)]"),
+/**
+ * Degrees and certifications, newest first. Empty on purpose: none is published on GitHub. The section is
+ * hidden on the website and in the documents while this list is empty.
+ */
+export const education: Localized[] = [];
+
+/** Add a LinkedIn entry ({ id: "linkedin", ... }) here when a public profile URL is available. */
+export const contactChannels: ContactChannel[] = [
+  {
+    id: "email",
+    label: L("Email", "อีเมล"),
+    value: L("picthaisky00@gmail.com", "picthaisky00@gmail.com"),
+    href: "mailto:picthaisky00@gmail.com",
+    showOnWebsite: true,
+  },
+  {
+    id: "phone",
+    label: L("Phone", "โทรศัพท์"),
+    value: L("+66 99 179 5582", "099-179-5582"),
+    href: "tel:+66991795582",
+    // Listed in the downloadable documents but not in the site HTML, to reduce automated scraping.
+    showOnWebsite: false,
+  },
+  {
+    id: "github",
+    label: L("GitHub", "GitHub"),
+    value: L("github.com/picthaisky", "github.com/picthaisky"),
+    href: "https://github.com/picthaisky",
+    showOnWebsite: true,
+  },
+  {
+    id: "location",
+    label: L("Location", "ที่ตั้ง"),
+    value: L("Chonburi, Thailand · open to remote and on-site work", "ชลบุรี ประเทศไทย · รับงานทั้งแบบ remote และ on-site"),
+    showOnWebsite: true,
+  },
 ];
 
-export const contactChannels: { id: string; label: Localized; value: string; href?: string }[] = [
-  { id: "email", label: L("Email", "อีเมล"), value: "[TODO: email]" },
-  { id: "phone", label: L("Phone", "โทรศัพท์"), value: "[TODO: phone]" },
-  { id: "linkedin", label: L("LinkedIn", "LinkedIn"), value: "[TODO: LinkedIn URL]" },
-  { id: "github", label: L("GitHub", "GitHub"), value: "github.com/picthaisky", href: "https://github.com/picthaisky" },
-  { id: "location", label: L("Location", "ที่ตั้ง"), value: "Thailand · remote / on-site" },
-];
+export const websiteContactChannels = contactChannels.filter((c) => c.showOnWebsite);
 
-export const documentFiles: Record<"cv" | "resume" | "proposal", Record<Locale, string>> = {
-  cv: { en: "/downloads/CV-EN.pdf", th: "/downloads/CV-TH.pdf" },
-  resume: { en: "/downloads/Resume-EN.pdf", th: "/downloads/Resume-TH.pdf" },
-  proposal: { en: "/downloads/Proposal-EN.pdf", th: "/downloads/Proposal-TH.pdf" },
-};
+export type DocumentKind = "cv" | "resume" | "proposal";
+
+/** File names follow the "Firstname-Lastname-Document-LANG" convention recruiters expect when saving many CVs. */
+export const DOCUMENT_FILE_PREFIX = "Supachai-Nilcha";
+const DOCUMENT_TITLES: Record<DocumentKind, string> = { cv: "CV", resume: "Resume", proposal: "Proposal" };
+
+export function documentFileName(kind: DocumentKind, locale: Locale, extension: "pdf" | "docx" = "pdf"): string {
+  return `${DOCUMENT_FILE_PREFIX}-${DOCUMENT_TITLES[kind]}-${locale.toUpperCase()}.${extension}`;
+}
+
+/** Site-relative paths; prefix with the base path when rendering a raw link. */
+export function documentPath(kind: DocumentKind, locale: Locale): string {
+  return `/downloads/${documentFileName(kind, locale)}`;
+}

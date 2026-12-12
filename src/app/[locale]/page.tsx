@@ -25,7 +25,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href={href(locale, "projects")}
-              className="rounded-lg bg-accent px-5 py-2.5 font-medium text-white hover:opacity-90 dark:text-slate-900"
+              className="rounded-lg bg-accent px-5 py-2.5 font-medium text-on-accent hover:opacity-90"
             >
               {dict.home.ctaProjects}
             </Link>

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { getDictionary } from "@/content/i18n";
 import { education, experience, profile, skillGroups } from "@/content/profile";
-import { assertLocale, t } from "@/lib/locale";
+import { pageMetadata } from "@/lib/seo";
+import { assertLocale, formatPeriod, t } from "@/lib/locale";
 import { BulletList, Container, StackList } from "@/components/ui";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/about">): Promise<Metadata> {
   const locale = assertLocale((await params).locale);
-  return { title: getDictionary(locale).about.title };
+  const dict = getDictionary(locale);
+  return pageMetadata({ locale, path: "about", title: dict.about.title, description: t(profile.summary, locale) });
 }
 
 export default async function AboutPage({ params }: PageProps<"/[locale]/about">) {
@@ -40,12 +42,12 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         <h2 id="exp-h" className="text-2xl font-semibold">{dict.about.experienceTitle}</h2>
         <ol className="mt-6 space-y-4">
           {experience.map((e) => (
-            <li key={e.company.en + e.period} className="rounded-xl border border-border bg-surface p-5">
+            <li key={e.company.en + e.period.from} className="rounded-xl border border-border bg-surface p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-semibold">
                   {t(e.role, locale)} · {t(e.company, locale)}
                 </h3>
-                <span className="font-mono text-sm text-muted">{e.period}</span>
+                <span className="text-sm text-muted">{formatPeriod(e.period, locale)}</span>
               </div>
               <div className="mt-3 text-sm">
                 <BulletList items={e.points.map((p) => t(p, locale))} />
@@ -55,12 +57,14 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         </ol>
       </section>
 
-      <section aria-labelledby="edu-h" className="mt-12">
-        <h2 id="edu-h" className="text-2xl font-semibold">{dict.about.educationTitle}</h2>
-        <div className="mt-6">
-          <BulletList items={education.map((e) => t(e, locale))} />
-        </div>
-      </section>
+      {education.length > 0 && (
+        <section aria-labelledby="edu-h" className="mt-12">
+          <h2 id="edu-h" className="text-2xl font-semibold">{dict.about.educationTitle}</h2>
+          <div className="mt-6">
+            <BulletList items={education.map((e) => t(e, locale))} />
+          </div>
+        </section>
+      )}
     </Container>
   );
 }

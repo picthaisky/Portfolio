@@ -5,7 +5,8 @@ import { LOCALES } from "@/content/types";
 import { profile } from "@/content/profile";
 import { getDictionary } from "@/content/i18n";
 import { assertLocale, t } from "@/lib/locale";
-import { SITE_URL } from "@/lib/site";
+import { SITE_ORIGIN } from "@/lib/site";
+import { faviconPath, pageMetadata, serializeJsonLd, websiteJsonLd } from "@/lib/seo";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -30,12 +31,11 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   const locale = assertLocale((await params).locale);
   const title = `${t(profile.name, locale)} — ${t(profile.headline, locale)}`;
   return {
-    metadataBase: new URL(SITE_URL),
+    ...pageMetadata({ locale, path: "", title, description: t(profile.tagline, locale), type: "profile" }),
+    metadataBase: new URL(SITE_ORIGIN),
     title: { default: title, template: `%s · ${t(profile.name, locale)}` },
-    description: t(profile.tagline, locale),
-    icons: { icon: "/favicon.svg" },
-    alternates: { languages: { th: "/th/", en: "/en/" } },
-    openGraph: { title, description: t(profile.tagline, locale), type: "website", locale },
+    authors: [{ name: t(profile.name, locale) }],
+    icons: { icon: faviconPath },
   };
 }
 
@@ -45,6 +45,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <html lang={locale} className={`${plexThai.variable} ${jetbrains.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteJsonLd(locale)) }} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-surface focus:px-4 focus:py-2"
