@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getDictionary } from "@/content/i18n";
 import { education, experience, profile, skillGroups } from "@/content/profile";
 import { pageMetadata } from "@/lib/seo";
 import { assertLocale, formatPeriod, t } from "@/lib/locale";
+import { withBasePath } from "@/lib/site";
 import { BulletList, Container, StackList } from "@/components/ui";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/about">): Promise<Metadata> {
@@ -17,11 +19,25 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
 
   return (
     <Container className="py-12 sm:py-16">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{dict.about.title}</h1>
-      <div className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed">
-        {profile.about.map((para) => (
-          <p key={para.en}>{t(para, locale)}</p>
-        ))}
+      <div className="grid items-center gap-8 md:grid-cols-[1fr_auto]">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{dict.about.title}</h1>
+          <div className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed">
+            {profile.about.map((para) => (
+              <p key={para.en}>{t(para, locale)}</p>
+            ))}
+          </div>
+        </div>
+        <div className="flex justify-center md:justify-end">
+          <Image
+            src={withBasePath("/images/profile.jpg")}
+            alt={`${t(profile.name, locale)} — ${t(profile.headline, locale)}`}
+            width={224}
+            height={224}
+            priority
+            className="h-44 w-44 rounded-full object-cover shadow-lg ring-2 ring-accent/40 sm:h-52 sm:w-52"
+          />
+        </div>
       </div>
 
       <section aria-labelledby="skills-h" className="mt-12">

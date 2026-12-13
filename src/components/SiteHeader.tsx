@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/content/types";
 import type { Dictionary } from "@/content/i18n";
 import { profile } from "@/content/profile";
 import { href, t } from "@/lib/locale";
+import { withBasePath } from "@/lib/site";
 import { LocaleSwitch } from "./LocaleSwitch";
 import { NavLinks } from "./NavLinks";
 
@@ -15,12 +17,19 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
   ].map((i) => ({ href: href(locale, i.path), label: i.label }));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <Link href={href(locale)} className="font-semibold tracking-tight">
-          {t(profile.shortName, locale)}
-          <span className="ml-2 hidden text-sm font-normal text-muted sm:inline">
-            {dict.home.eyebrow}
+        <Link href={href(locale)} className="group flex items-center gap-3 font-semibold tracking-tight">
+          <Image
+            src={withBasePath("/images/profile.jpg")}
+            alt=""
+            width={36}
+            height={36}
+            className="h-9 w-9 shrink-0 rounded-full object-cover ring-2 ring-accent/40 transition group-hover:ring-accent"
+          />
+          <span className="flex flex-col leading-tight">
+            <span className="text-sm font-bold text-foreground sm:text-base">{t(profile.shortName, locale)}</span>
+            <span className="hidden text-xs font-normal text-muted sm:inline">{dict.home.eyebrow}</span>
           </span>
         </Link>
         <div className="flex items-center gap-4">
