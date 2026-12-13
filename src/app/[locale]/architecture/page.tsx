@@ -4,6 +4,7 @@ import { deliveryProcess, principles, referenceLayers } from "@/content/approach
 import { pageMetadata } from "@/lib/seo";
 import { assertLocale, t } from "@/lib/locale";
 import { Container, StackList } from "@/components/ui";
+import { DeliveryPipelineDiagram, ReferenceArchitectureDiagram } from "@/components/ArchitectureVisuals";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/architecture">): Promise<Metadata> {
   const locale = assertLocale((await params).locale);
@@ -23,6 +24,7 @@ export default async function ArchitecturePage({ params }: PageProps<"/[locale]/
 
       <section aria-labelledby="ref-h" className="mt-12">
         <h2 id="ref-h" className="text-2xl font-semibold">{a.referenceTitle}</h2>
+        <ReferenceArchitectureDiagram locale={locale} />
         <ol className="mt-6 space-y-3">
           {referenceLayers.map((layer) => (
             <li key={layer.name.en} className="grid gap-3 rounded-xl border border-border bg-surface p-5 md:grid-cols-[14rem_1fr]">
@@ -54,6 +56,7 @@ export default async function ArchitecturePage({ params }: PageProps<"/[locale]/
 
       <section aria-labelledby="proc-h" className="mt-12">
         <h2 id="proc-h" className="text-2xl font-semibold">{a.processTitle}</h2>
+        <DeliveryPipelineDiagram locale={locale} />
         <ol className="mt-6 grid gap-4 md:grid-cols-3">
           {deliveryProcess.map((step, i) => (
             <li key={step.title.en} className="rounded-xl border border-border bg-surface p-5">
