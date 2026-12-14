@@ -1,3 +1,4 @@
+import { ProjectDiagramViewer } from "./ArchitectureDiagram";
 import Link from "next/link";
 import type { Locale, Project } from "@/content/types";
 import type { Dictionary } from "@/content/i18n";
@@ -10,6 +11,7 @@ export function ProjectCard({ project, locale, dict }: { project: Project; local
   const title = t(project.title, locale);
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-md">
+      <ProjectDiagramViewer project={project} locale={locale} dict={dict} card />
       <div className="flex items-center justify-between gap-2">
         <p className="inline-flex rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent">
           {t(domainById(project.domain).name, locale)}

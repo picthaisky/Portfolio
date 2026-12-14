@@ -10,7 +10,7 @@ import { pageMetadata, serializeJsonLd } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 import { getCaseStudyDetails } from "@/content/case-study-details";
 import { profile } from "@/content/profile";
-import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
+import { ArchitectureDiagram, ProjectDiagramViewer } from "@/components/ArchitectureDiagram";
 import { BulletList, Container, StackList } from "@/components/ui";
 
 export const dynamicParams = false;
@@ -67,7 +67,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/pro
         </>
       ),
     },
-    { id: "diagram", title: cs.diagram, body: <ArchitectureDiagram diagram={details.diagram} dict={dict} /> },
+    { id: "diagram", title: cs.diagram, body: <><ArchitectureDiagram project={project} locale={locale} dict={dict} /><ProjectDiagramViewer project={project} locale={locale} dict={dict} /></> },
     {
       id: "decisions",
       title: cs.decisions,

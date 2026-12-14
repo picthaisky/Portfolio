@@ -48,7 +48,7 @@ export function ReferenceArchitectureDiagram({ locale }: { locale: Locale }) {
 
   return (
     <figure className="mt-6 rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <div className="overflow-x-auto">
+      <div tabIndex={0} role="region" aria-labelledby="ref-arch-title" className="overflow-x-auto">
         <svg
           viewBox="0 0 920 560"
           role="img"
@@ -255,7 +255,7 @@ export function DeliveryPipelineDiagram({ locale }: { locale: Locale }) {
 
   return (
     <figure className="mt-6 rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <div className="overflow-x-auto">
+      <div tabIndex={0} role="region" aria-labelledby="pipe-title" className="overflow-x-auto">
         <svg
           viewBox="0 0 920 220"
           role="img"
